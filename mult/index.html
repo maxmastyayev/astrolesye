@@ -53,6 +53,7 @@ h1 .rb{background:linear-gradient(90deg,var(--pink),var(--orange) 30%,var(--gree
 .res{text-align:center}
 .res .kicker{font-size:22px;font-weight:800;color:var(--ink2);margin-top:6px}
 .res h2{font-weight:900;font-size:clamp(42px,7vw,72px);line-height:1.05;margin:6px 0 4px}
+#rname{overflow-wrap:break-word;hyphens:manual}#rname.long{font-size:clamp(32px,6vw,60px)}
 .src{font-size:clamp(18px,2.2vw,22px);color:var(--ink2);margin-bottom:6px}
 .hero{width:min(340px,78vw);height:min(340px,78vw);margin:6px auto 4px;animation:bob 3.4s ease-in-out infinite;filter:drop-shadow(0 18px 20px #2a124030)}
 .desc{font-size:clamp(21px,2.6vw,25px);line-height:1.45;max-width:640px;margin:8px auto 18px}
@@ -75,7 +76,7 @@ h1 .rb{background:linear-gradient(90deg,var(--pink),var(--orange) 30%,var(--gree
 .conf{position:fixed;inset:0;pointer-events:none;z-index:8;overflow:hidden}
 .conf i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-@media(max-width:640px){.answers{grid-template-columns:1fr}.ans{font-size:20px;min-height:76px;padding:16px 18px}.all{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cell{font-size:17px;overflow-wrap:anywhere;hyphens:auto}.btn{width:100%;justify-content:center}.big{width:100%;padding:22px 20px}.logo{display:none}}
+@media(max-width:640px){.answers{grid-template-columns:1fr}.ans{font-size:20px;min-height:76px;padding:16px 18px}.all{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cell{font-size:17px;overflow-wrap:break-word;hyphens:manual}.btn{width:100%;justify-content:center}.big{width:100%;padding:22px 20px}.logo{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* движение 2026-12-08 */
@@ -362,10 +363,10 @@ $('#go').onclick=()=>{i=0;ans=Array(Q.length).fill(null);show('s-quiz');render()
 $('#again').onclick=()=>{history.replaceState(null,'',location.pathname);$('#go').click()};
 function finish(){const c=match(ans);history.replaceState(null,'',location.pathname+'#r='+c.id);show('s-wait');const go=()=>{result(c,false);confetti()};if(window.FX)FX.reel(c,go);else setTimeout(go,matchMedia('(prefers-reduced-motion: reduce)').matches?200:1400)}
 function result(c,shared){
-  cur=c;$('#kick').textContent=shared?'Ваш друг —':'Вы —';$('#rname').textContent=c.name;$('#rsrc').textContent=c.src;$('#rart').innerHTML=art(c);$('#rdesc').textContent=c.d;
+  cur=c;$('#kick').textContent=shared?'Ваш друг —':'Вы —';$('#rname').textContent=c.name;$('#rname').classList.toggle('long',c.name.length>14);$('#rsrc').textContent=c.src;$('#rart').innerHTML=art(c);$('#rdesc').textContent=c.d;
   $('#rchips').innerHTML=c.t.map(x=>`<span class="chip">${x}</span>`).join('');
   $('#again').innerHTML=shared?'✨ Пройти самому':'🔄 Ещё раз';
-  $('#all').innerHTML=C.map(x=>`<div class="cell${x.id===c.id?' me':''}">${art(x,1)}${x.name}</div>`).join('');
+  $('#all').innerHTML=C.map(x=>`<div class="cell${x.id===c.id?' me':''}">${art(x,1)}${x.name.replace('путешественница','путе&shy;шественница')}</div>`).join('');
   show('s-res');if(window.FX)FX.reveal();
 }
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),2200)}
