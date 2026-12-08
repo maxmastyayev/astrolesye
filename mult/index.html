@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Какой ты персонаж из мультика? — Астролесье</title>
+<meta name="description" content="12 весёлых вопросов — и ты узнаешь, какой ты персонаж из мультика. 24 героя, бесплатно, 2 минуты.">
+<meta property="og:title" content="Какой ты персонаж из мультика?">
+<meta property="og:description" content="12 вопросов, 2 минуты, 24 героя. Пройди тест в Астролесье.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://maxmastyayev.github.io/astrolesye/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2a1240;--ink2:#5b4a73;--card:#ffffffee;--line:#2a124022;--pink:#ff5f8f;--orange:#ffb84d;--yellow:#ffe45c;--green:#5fe3a1;--blue:#4fc3ff;--violet:#a879ff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Nunito,system-ui,"Segoe UI",sans-serif;font-weight:600;color:var(--ink);min-height:100vh;background:#fff6e8;background-image:radial-gradient(circle at 10% 10%,#ffd6e6 0,transparent 40%),radial-gradient(circle at 90% 20%,#d6f0ff 0,transparent 40%),radial-gradient(circle at 50% 100%,#e4fbd9 0,transparent 50%);background-attachment:fixed;overflow-x:hidden}
+button{font:inherit;cursor:pointer;color:inherit}
+.strip{height:10px;background:linear-gradient(90deg,var(--pink),var(--orange),var(--yellow),var(--green),var(--blue),var(--violet),var(--pink));background-size:300% 100%;animation:flow 8s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:16px 20px}
+.back{color:var(--ink);text-decoration:none;font-size:18px;font-weight:800;padding:10px 16px;border:2px solid var(--ink);border-radius:999px;background:#fff}
+.back:hover{background:var(--yellow)}
+.logo{font-weight:900;font-size:18px;letter-spacing:.04em}
+.wrap{max-width:900px;margin:0 auto;padding:10px 20px 60px}
+.screen{display:none;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.screen.on{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+h1{font-weight:900;font-size:clamp(40px,7vw,76px);line-height:1.05;text-align:center;margin:16px 0 14px;letter-spacing:-.01em}
+h1 .rb{background:linear-gradient(90deg,var(--pink),var(--orange) 30%,var(--green) 60%,var(--blue) 80%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;font-size:clamp(20px,2.6vw,26px);color:var(--ink2);margin-bottom:28px}
+.parade{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:10px 0 30px}
+.parade .mini{width:clamp(78px,13vw,120px);height:clamp(78px,13vw,120px);animation:bob 3s ease-in-out infinite}
+.parade .mini:nth-child(2n){animation-delay:-1.2s}.parade .mini:nth-child(3n){animation-delay:-2s}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-3deg)}}
+.big{display:block;margin:0 auto;font-size:26px;font-weight:900;padding:22px 48px;border:0;border-radius:999px;color:#fff;background:linear-gradient(90deg,var(--pink),var(--violet));box-shadow:0 8px 0 #7a2c8f,0 14px 30px #a879ff66;transition:transform .15s,box-shadow .15s}
+.big:hover{transform:translateY(-2px)}
+.big:active{transform:translateY(6px);box-shadow:0 2px 0 #7a2c8f}
+.note{text-align:center;color:var(--ink2);font-size:18px;margin-top:22px}
+.qhead{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:800;margin:10px 0 10px}
+.qhead button{border:0;background:none;font-size:20px;font-weight:800;color:var(--ink2);padding:8px 0}
+.qhead button[disabled]{visibility:hidden}
+.bar{height:16px;border-radius:99px;background:#2a124014;overflow:hidden;margin-bottom:28px}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--orange),var(--yellow),var(--green),var(--blue),var(--violet));background-size:900px 100%;transition:width .4s}
+.q{font-weight:900;font-size:clamp(30px,4.4vw,44px);line-height:1.15;text-align:center;margin-bottom:28px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ans{display:flex;align-items:center;gap:14px;text-align:left;font-size:21px;font-weight:800;padding:20px 22px;min-height:86px;border-radius:22px;border:3px solid var(--ink);background:#fff;box-shadow:0 6px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .2s}
+.ans .em{font-size:36px;line-height:1;flex:none}
+.ans:hover{background:#fffbe0;transform:translateY(-2px)}
+.ans:active,.ans.pick{transform:translateY(5px);box-shadow:0 1px 0 var(--ink);background:var(--yellow)}
+.res{text-align:center}
+.res .kicker{font-size:22px;font-weight:800;color:var(--ink2);margin-top:6px}
+.res h2{font-weight:900;font-size:clamp(42px,7vw,72px);line-height:1.05;margin:6px 0 10px}
+.hero{width:min(340px,78vw);height:min(340px,78vw);margin:6px auto 4px;animation:bob 3.4s ease-in-out infinite;filter:drop-shadow(0 18px 20px #2a124030)}
+.desc{font-size:clamp(21px,2.6vw,25px);line-height:1.45;max-width:640px;margin:8px auto 18px}
+.chips{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.chip{font-size:19px;font-weight:800;padding:10px 18px;border-radius:999px;background:#fff;border:2px solid var(--ink)}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-bottom:18px}
+.btn{font-size:21px;font-weight:900;padding:18px 28px;border-radius:999px;border:3px solid var(--ink);background:#fff;box-shadow:0 5px 0 var(--ink);text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:10px}
+.btn.main{background:var(--yellow)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.cross{display:block;max-width:640px;margin:30px auto 0;padding:24px;border-radius:26px;background:#1d1830;color:#f3e7c8;text-decoration:none;font-size:22px;font-weight:800;box-shadow:0 10px 30px #1d183055}
+.cross b{display:block;font-size:28px;font-weight:900;color:#ffd98a;margin-bottom:4px}
+.allt{font-weight:900;font-size:32px;text-align:center;margin:54px 0 18px}
+.all{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cell{background:#fff;border:2px solid var(--line);border-radius:20px;padding:10px 8px 14px;text-align:center;font-size:17px;font-weight:800;line-height:1.2}
+.cell svg{width:100%;height:auto;display:block;margin-bottom:6px}
+.cell.me{border:4px solid var(--pink);box-shadow:0 0 0 6px #ff5f8f33}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:var(--ink);color:#fff;font-size:20px;font-weight:800;padding:16px 26px;border-radius:999px;transition:transform .3s;z-index:9}
+.toast.on{transform:translate(-50%,0)}
+.foot{text-align:center;color:var(--ink2);font-size:16px;padding:20px}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:8;overflow:hidden}
+.conf i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(max-width:640px){.answers{grid-template-columns:1fr}.ans{font-size:20px;min-height:76px;padding:16px 18px}.all{grid-template-columns:repeat(3,1fr)}.cell{font-size:14px}.btn{width:100%;justify-content:center}.big{width:100%;padding:22px 20px}.logo{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* движение 2026-12-08 */
+.ans{animation:pop .42s cubic-bezier(.2,1.4,.4,1) both}.ans:nth-child(2){animation-delay:.06s}.ans:nth-child(3){animation-delay:.12s}.ans:nth-child(4){animation-delay:.18s}
+@keyframes land{0%{opacity:0;transform:translateY(70px) scale(.3)}55%{opacity:1;transform:translateY(-14px) scale(1.08,.92)}75%{transform:translateY(4px) scale(.96,1.04)}100%{transform:none}}
+@keyframes breathe{50%{transform:translateY(-6px) scale(1.02,.98)}}
+#rart svg{transform-origin:50% 85%;animation:land .9s cubic-bezier(.2,.9,.3,1) both,breathe 3.4s .9s ease-in-out infinite}
+.wait{text-align:center;padding-top:18vh}.wait .orb{width:150px;height:150px;margin:0 auto 26px;position:relative}
+.wait .orb i{position:absolute;left:50%;top:50%;font-style:normal;font-size:34px;animation:gather 1.3s cubic-bezier(.5,0,.2,1) both}
+@keyframes gather{from{transform:translate(-50%,-50%) rotate(var(--a)) translateX(120px) rotate(calc(-1*var(--a))) scale(1.2);opacity:0}30%{opacity:1}to{transform:translate(-50%,-50%) rotate(calc(var(--a) + 240deg)) translateX(0) scale(.4);opacity:.2}}
+.wait p{font-size:clamp(24px,5vw,32px);font-weight:800}
+@media(prefers-reduced-motion:reduce){.ans,#rart svg,.wait .orb i{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="strip"></div>
+<div class="top"><a class="back" href="../">← Астролесье</a><span class="logo">МУЛЬТ-ТЕСТ</span></div>
+<main class="wrap">
+  <section class="screen on" id="s-start">
+    <h1>Какой ты персонаж<br><span class="rb">из мультика?</span></h1>
+    <p class="sub">12 вопросов · 2 минуты · 24 героя</p>
+    <div class="parade" id="parade"></div>
+    <button class="big" id="go">Начать тест ✨</button>
+  </section>
+  <section class="screen" id="s-quiz">
+    <div class="qhead"><button id="prev">← Назад</button><span id="qn">1 из 12</span></div>
+    <div class="bar"><i id="bar"></i></div>
+    <h2 class="q" id="q"></h2>
+    <div class="answers" id="ans"></div>
+  </section>
+  <section class="screen wait" id="s-wait"><div class="orb"><i style="--a:0deg">⭐</i><i style="--a:45deg">✨</i><i style="--a:90deg">🌟</i><i style="--a:135deg">💫</i><i style="--a:180deg">⭐</i><i style="--a:225deg">✨</i><i style="--a:270deg">🌟</i><i style="--a:315deg">💫</i></div><p>Собираем твоего героя…</p></section>
+  <section class="screen res" id="s-res">
+    <div class="kicker" id="kick">Ты —</div>
+    <h2 id="rname"></h2>
+    <div class="hero" id="rart"></div>
+    <p class="desc" id="rdesc"></p>
+    <div class="chips" id="rchips"></div>
+    <div class="btns">
+      <button class="btn main" id="share">📤 Поделиться</button>
+      <button class="btn" id="save">🖼 Сохранить картинку</button>
+      <button class="btn" id="again">🔄 Ещё раз</button>
+    </div>
+    <a class="cross" href="../"><b>А кто ты в Астролесье?</b>Большой тест: 40 вопросов, 32 сказочных героя →</a>
+    <h3 class="allt">Все 24 героя</h3>
+    <div class="all" id="all"></div>
+  </section>
+</main>
+<p class="foot">Все герои — авторские образы Астролесья. Тест для настроения, а не диагноз.</p>
+<div class="toast" id="toast">Ссылка скопирована</div>
+<div class="conf" id="conf"></div>
+<script>
+// ---------- Рисунки: собственные образы «в духе мультиков» ----------
+const SK={light:'#ffd9b8',warm:'#f2b98f',tan:'#d99a6c'};
+function eyes(x1,x2,y,r,mood,col){
+  col=col||'#2a1240';
+  if(mood==='happy')return `<path d="M${x1-r} ${y+2} Q${x1} ${y-r-2} ${x1+r} ${y+2}" stroke="${col}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M${x2-r} ${y+2} Q${x2} ${y-r-2} ${x2+r} ${y+2}" stroke="${col}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  const one=x=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*1.15}" fill="#fff" stroke="${col}" stroke-width="2.5"/><circle cx="${x+(mood==='side'?r*.35:0)}" cy="${y+(mood==='shy'?r*.35:r*.1)}" r="${r*.62}" fill="${col}"/><circle cx="${x+r*.25+(mood==='side'?r*.35:0)}" cy="${y-r*.3+(mood==='shy'?r*.35:0)}" r="${r*.24}" fill="#fff"/>`+(mood==='grumpy'?`<path d="M${x-r-2} ${y-r*.2} L${x+r+2} ${y-r*.2} L${x+r+2} ${y-r*1.4} L${x-r-2} ${y-r*1.4}Z" fill="var(--lid)"/><line x1="${x-r-2}" y1="${y-r*.2}" x2="${x+r+2}" y2="${y-r*.2}" stroke="${col}" stroke-width="3"/>`:'');
+  return one(x1)+one(x2);
+}
+function mouth(x,y,t,col){
+  col=col||'#2a1240';
+  return {smile:`<path d="M${x-12} ${y} Q${x} ${y+12} ${x+12} ${y}" stroke="${col}" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+  grin:`<path d="M${x-15} ${y-2} Q${x} ${y+20} ${x+15} ${y-2}Z" fill="#7a1d3a" stroke="${col}" stroke-width="3" stroke-linejoin="round"/><path d="M${x-8} ${y+8} Q${x} ${y+4} ${x+8} ${y+8}" fill="#ff7fa0"/>`,
+  small:`<path d="M${x-6} ${y} Q${x} ${y+6} ${x+6} ${y}" stroke="${col}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+  smirk:`<path d="M${x-12} ${y+3} Q${x+2} ${y+9} ${x+13} ${y-4}" stroke="${col}" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+  flat:`<path d="M${x-10} ${y+3} Q${x} ${y-2} ${x+10} ${y+3}" stroke="${col}" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+  o:`<ellipse cx="${x}" cy="${y+3}" rx="6" ry="7" fill="#7a1d3a" stroke="${col}" stroke-width="3"/>`}[t];
+}
+const blush=(x1,x2,y,c)=>`<ellipse cx="${x1}" cy="${y}" rx="9" ry="5" fill="${c||'#ff8fb0'}" opacity=".55"/><ellipse cx="${x2}" cy="${y}" rx="9" ry="5" fill="${c||'#ff8fb0'}" opacity=".55"/>`;
+function human(o){
+  const sk=o.skin||SK.light,h=o.hair||'#6b3b1f';
+  let back='',front='',extra=o.extra||'';
+  if(o.style==='long')back=`<path d="M52 100 Q48 160 62 178 L138 178 Q152 160 148 100 Q100 40 52 100Z" fill="${h}"/>`;
+  if(o.style==='bun')back=`<circle cx="100" cy="46" r="20" fill="${h}"/>`;
+  if(o.style==='curly')back=`<g fill="${h}"><circle cx="62" cy="86" r="18"/><circle cx="138" cy="86" r="18"/><circle cx="58" cy="114" r="15"/><circle cx="142" cy="114" r="15"/></g>`;
+  const fringe={long:`<path d="M58 96 Q66 56 100 56 Q134 56 142 96 Q120 78 100 84 Q80 78 58 96Z" fill="${h}"/>`,short:`<path d="M58 98 Q60 54 100 54 Q140 54 142 98 Q132 74 112 78 Q96 66 80 80 Q66 78 58 98Z" fill="${h}"/>`,bun:`<path d="M60 96 Q66 60 100 60 Q134 60 140 96 Q118 80 100 82 Q82 80 60 96Z" fill="${h}"/>`,curly:`<g fill="${h}"><circle cx="72" cy="70" r="16"/><circle cx="92" cy="60" r="17"/><circle cx="114" cy="62" r="16"/><circle cx="132" cy="74" r="15"/></g>`}[o.style||'short'];
+  return `${back}<rect x="88" y="140" width="24" height="18" fill="${sk}"/><path d="M58 186 Q62 150 100 150 Q138 150 142 186Z" fill="${o.shirt||'#4fc3ff'}"/><circle cx="100" cy="104" r="42" fill="${sk}"/><circle cx="58" cy="108" r="8" fill="${sk}"/><circle cx="142" cy="108" r="8" fill="${sk}"/>${fringe}${eyes(84,116,108,9,o.mood)}${blush(74,126,124)}${mouth(100,128,o.mouth||'smile')}${extra}`;
+}
+const A={
+crown:c=>`<path d="M72 64 L78 38 L90 54 L100 32 L110 54 L122 38 L128 64Z" fill="${c||'#ffd23f'}" stroke="#c48a00" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="50" r="4" fill="#ff5f8f"/>`,
+goggles:`<path d="M58 84 Q100 70 142 84" stroke="#6b4a2a" stroke-width="7" fill="none"/><circle cx="82" cy="80" r="12" fill="#bfefff" stroke="#b07a2a" stroke-width="5"/><circle cx="118" cy="80" r="12" fill="#bfefff" stroke="#b07a2a" stroke-width="5"/>`,
+knight:`<path d="M56 100 Q56 52 100 50 Q144 52 144 100 L144 84 Q126 74 100 74 Q74 74 56 84Z" fill="#c9d3e0" stroke="#7d8aa0" stroke-width="3"/><path d="M100 50 Q110 28 132 30 Q118 40 112 52Z" fill="#ff5f8f"/>`,
+pirate:`<path d="M58 88 Q62 56 100 56 Q138 56 142 88Z" fill="#e8384f"/><circle cx="64" cy="76" r="4" fill="#fff"/><circle cx="90" cy="66" r="4" fill="#fff"/><circle cx="120" cy="68" r="4" fill="#fff"/><path d="M140 82 L156 76 L152 94Z" fill="#e8384f"/><path d="M70 92 L130 112" stroke="#2a1240" stroke-width="3"/><ellipse cx="116" cy="108" rx="12" ry="11" fill="#2a1240"/>`,
+witch:c=>`<path d="M54 82 Q100 66 146 82 Q100 92 54 82Z" fill="${c||'#5b3aa8'}"/><path d="M76 80 Q90 30 128 18 Q114 40 124 80Z" fill="${c||'#5b3aa8'}"/><path d="M80 74 Q102 68 122 74 L122 80 Q102 74 80 80Z" fill="#ffd23f"/><text x="104" y="60" font-size="16" fill="#ffe45c">★</text>`,
+space:`<circle cx="100" cy="104" r="58" fill="#bfefff" opacity=".35" stroke="#fff" stroke-width="5"/><path d="M66 70 Q80 54 98 52" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9"/>`,
+jester:`<path d="M60 84 Q62 58 100 56 Q138 58 140 84Z" fill="#a879ff"/><path d="M64 78 Q44 50 36 72" stroke="#ff5f8f" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M136 78 Q156 50 164 72" stroke="#5fe3a1" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="36" cy="74" r="7" fill="#ffe45c"/><circle cx="164" cy="74" r="7" fill="#ffe45c"/>`,
+icecrown:`<path d="M70 66 L76 34 L86 56 L94 26 L100 52 L106 26 L114 56 L124 34 L130 66Z" fill="#d6f4ff" stroke="#6cc4f0" stroke-width="3" stroke-linejoin="round"/>`,
+leaf:`<path d="M72 62 Q86 40 100 60 Q114 40 128 62" stroke="#3fae6a" stroke-width="5" fill="none"/><ellipse cx="80" cy="56" rx="9" ry="5" fill="#5fe3a1" transform="rotate(-30 80 56)"/><ellipse cx="120" cy="56" rx="9" ry="5" fill="#5fe3a1" transform="rotate(30 120 56)"/><circle cx="100" cy="56" r="6" fill="#ff8fb0"/>`,
+wings:`<g opacity=".8"><ellipse cx="40" cy="120" rx="30" ry="42" fill="#c7f5e0" stroke="#5fe3a1" stroke-width="3" transform="rotate(-20 40 120)"/><ellipse cx="160" cy="120" rx="30" ry="42" fill="#c7f5e0" stroke="#5fe3a1" stroke-width="3" transform="rotate(20 160 120)"/></g>`,
+shell:`<path d="M58 186 Q62 150 100 150 Q138 150 142 186Z" fill="#2fc7b5"/><path d="M84 160 Q92 148 100 160 Q108 148 116 160" stroke="#ffb3c8" stroke-width="6" fill="none" stroke-linecap="round"/>`
+};
+function animal(o){
+  const c=o.c,c2=o.c2||'#fff',L=o.lid||c;
+  const ears={
+   fox:`<path d="M54 92 L50 34 L92 66Z" fill="${c}" stroke="#2a1240" stroke-width="3" stroke-linejoin="round"/><path d="M146 92 L150 34 L108 66Z" fill="${c}" stroke="#2a1240" stroke-width="3" stroke-linejoin="round"/><path d="M60 80 L58 48 L82 66Z" fill="#2a1240" opacity=".75"/><path d="M140 80 L142 48 L118 66Z" fill="#2a1240" opacity=".75"/>`,
+   cat:`<path d="M56 86 L58 38 L92 64Z" fill="${c}" stroke="#2a1240" stroke-width="3" stroke-linejoin="round"/><path d="M144 86 L142 38 L108 64Z" fill="${c}" stroke="#2a1240" stroke-width="3" stroke-linejoin="round"/><path d="M64 76 L65 52 L82 66Z" fill="#ffb3c8"/><path d="M136 76 L135 52 L118 66Z" fill="#ffb3c8"/>`,
+   round:`<circle cx="60" cy="60" r="22" fill="${c}" stroke="#2a1240" stroke-width="3"/><circle cx="140" cy="60" r="22" fill="${c}" stroke="#2a1240" stroke-width="3"/><circle cx="60" cy="60" r="11" fill="${c2}"/><circle cx="140" cy="60" r="11" fill="${c2}"/>`,
+   mouse:`<circle cx="54" cy="58" r="32" fill="${c}" stroke="#2a1240" stroke-width="3"/><circle cx="146" cy="58" r="32" fill="${c}" stroke="#2a1240" stroke-width="3"/><circle cx="54" cy="58" r="19" fill="#ffb3c8"/><circle cx="146" cy="58" r="19" fill="#ffb3c8"/>`,
+   bunny:`<ellipse cx="78" cy="38" rx="14" ry="40" fill="${c}" stroke="#2a1240" stroke-width="3" transform="rotate(-10 78 38)"/><ellipse cx="124" cy="40" rx="14" ry="40" fill="${c}" stroke="#2a1240" stroke-width="3" transform="rotate(25 124 60)"/><ellipse cx="78" cy="40" rx="6" ry="28" fill="#ffb3c8" transform="rotate(-10 78 38)"/>`,
+   dog:`<ellipse cx="54" cy="102" rx="18" ry="36" fill="${c2}" stroke="#2a1240" stroke-width="3" transform="rotate(18 54 102)"/><ellipse cx="146" cy="102" rx="18" ry="36" fill="${c2}" stroke="#2a1240" stroke-width="3" transform="rotate(-18 146 102)"/>`,
+   dragon:`<path d="M70 70 Q60 40 74 26 Q76 48 86 62Z" fill="#ffe45c" stroke="#2a1240" stroke-width="3"/><path d="M130 70 Q140 40 126 26 Q124 48 114 62Z" fill="#ffe45c" stroke="#2a1240" stroke-width="3"/><path d="M92 60 L100 44 L108 60Z" fill="#ff8a3d"/>`,
+   owl:`<path d="M58 70 L54 36 L84 60Z" fill="${c}" stroke="#2a1240" stroke-width="3" stroke-linejoin="round"/><path d="M142 70 L146 36 L116 60Z" fill="${c}" stroke="#2a1240" stroke-width="3" stroke-linejoin="round"/>`,
+   frog:`<circle cx="72" cy="66" r="22" fill="${c}" stroke="#2a1240" stroke-width="3"/><circle cx="128" cy="66" r="22" fill="${c}" stroke="#2a1240" stroke-width="3"/>`,
+   robot:`<line x1="100" y1="58" x2="100" y2="32" stroke="#2a1240" stroke-width="4"/><circle cx="100" cy="28" r="8" fill="#ff5f8f" stroke="#2a1240" stroke-width="3"/>`,
+   none:''}[o.ears||'none'];
+  const head=o.ears==='robot'?`<rect x="54" y="58" width="92" height="88" rx="18" fill="${c}" stroke="#2a1240" stroke-width="3"/><rect x="66" y="76" width="68" height="50" rx="12" fill="#2a1240"/>`
+   :o.ears==='owl'?`<ellipse cx="100" cy="110" rx="52" ry="56" fill="${c}" stroke="#2a1240" stroke-width="3"/><ellipse cx="100" cy="134" rx="30" ry="28" fill="${c2}"/>`
+   :o.ears==='penguin'?`<ellipse cx="100" cy="108" rx="50" ry="52" fill="#2a2a3f" stroke="#2a1240" stroke-width="3"/><path d="M62 112 Q60 72 100 76 Q140 72 138 112 Q138 152 100 156 Q62 152 62 112Z" fill="#fff"/>`
+   :`<ellipse cx="100" cy="108" rx="50" ry="${o.ears==='frog'?40:46}" fill="${c}" stroke="#2a1240" stroke-width="3"/>`;
+  let face='';
+  const ey=o.ears==='frog'?66:o.ears==='robot'?96:104,ex=o.ears==='frog'?[72,128]:o.ears==='owl'?[80,120]:[82,118];
+  if(o.ears==='owl')face+=`<circle cx="80" cy="100" r="19" fill="#fff6d0" stroke="#2a1240" stroke-width="3"/><circle cx="120" cy="100" r="19" fill="#fff6d0" stroke="#2a1240" stroke-width="3"/>`;
+  if(o.mask)face+=`<path d="M56 98 Q78 84 100 100 Q122 84 144 98 Q140 120 118 116 Q100 108 82 116 Q60 120 56 98Z" fill="${o.mask}"/>`;
+  if(o.muzzle)face+=`<ellipse cx="100" cy="130" rx="26" ry="18" fill="${o.muzzle}"/>`;
+  face+= o.ears==='robot'?`<rect x="76" y="88" width="16" height="16" rx="4" fill="#5fe3a1"/><rect x="108" y="88" width="16" height="16" rx="4" fill="#5fe3a1"/><path d="M86 114 Q100 122 114 114" stroke="#5fe3a1" stroke-width="4" fill="none" stroke-linecap="round"/>`
+        : eyes(ex[0],ex[1],ey,o.ears==='frog'?11:o.ears==='owl'?11:9,o.mood);
+  if(o.ears==='owl')face+=`<path d="M92 118 L108 118 L100 132Z" fill="#ffb84d" stroke="#2a1240" stroke-width="2.5" stroke-linejoin="round"/>`;
+  else if(o.ears==='penguin')face+=`<path d="M88 120 L112 120 L100 134Z" fill="#ffb84d" stroke="#2a1240" stroke-width="2.5" stroke-linejoin="round"/>`+blush(72,128,124);
+  else if(o.ears!=='robot'){face+=`<ellipse cx="100" cy="${o.ears==='frog'?104:122}" rx="${o.nose||6}" ry="${(o.nose||6)*.75}" fill="#2a1240"/>`+mouth(100,o.ears==='frog'?110:130,o.mouth||'smile')+(o.ears==='frog'?blush(64,136,104):blush(70,130,124));}
+  if(o.whisk)face+=`<g stroke="#2a1240" stroke-width="2.5" stroke-linecap="round"><path d="M60 124 L38 118"/><path d="M60 130 L38 132"/><path d="M140 124 L162 118"/><path d="M140 130 L162 132"/></g>`;
+  if(o.ears==='dragon')face+=`<path d="M60 150 Q100 170 140 150" stroke="#ff8a3d" stroke-width="0" fill="none"/>`;
+  return `<g style="--lid:${L}">${o.under||''}${ears}${head}${face}${o.extra||''}</g>`;
+}
+const bgs=['#ffd6e6','#ffe9b8','#d6f0ff','#dcf9e8','#eadcff','#fff1a8'];
+function art(ch,small){
+  const inner=ch.kind==='h'?human(ch.o):animal(ch.o);
+  return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${ch.name}"><circle cx="100" cy="100" r="96" fill="${ch.bg}"/>${small?'':'<g fill="#fff" opacity=".9"><path d="M30 40 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/><path d="M168 34 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/><circle cx="172" cy="150" r="4"/></g>'}<g style="--lid:${ch.o.lid||ch.o.c||SK.light}">${inner}</g></svg>`;
+}
+// ---------- 24 героя (e — энергия, h — сердце/разум, b — смелость, s — общительность) ----------
+const C=[
+ {id:'princess',name:'Храбрая принцесса',v:[1,1,2,1],kind:'h',bg:'#ffd6e6',o:{style:'long',hair:'#e0722f',shirt:'#ff5f8f',mood:'normal',mouth:'grin',extra:A.crown()},d:'Ты не ждёшь, пока тебя спасут. Сама берёшь меч, лошадь и друзей — и едешь туда, где страшно.',t:['смелая','честная','за своих горой']},
+ {id:'fox',name:'Хитрый лис',v:[1,-1,1,-1],kind:'a',bg:'#ffe9b8',o:{ears:'fox',c:'#ff8a3d',muzzle:'#fff3e6',mood:'side',mouth:'smirk'},d:'Найдёшь лазейку там, где другие видят стену. Улыбаешься загадочно и всегда на шаг впереди.',t:['находчивый','обаятельный','быстрый']},
+ {id:'inventor',name:'Мечтательный изобретатель',v:[0,-2,0,-1],kind:'h',bg:'#fff1a8',o:{style:'curly',hair:'#5b3a8a',shirt:'#ffb84d',mood:'side',mouth:'o',extra:A.goggles},d:'В голове сто идей, на столе двести винтиков. Из коробки и скотча соберёшь ракету.',t:['изобретательный','любопытный','упорный']},
+ {id:'bear',name:'Добрый медведь',v:[-1,2,0,1],kind:'a',bg:'#dcf9e8',o:{ears:'round',c:'#b5793f',c2:'#e7b98a',muzzle:'#e7b98a',mood:'happy',mouth:'smile',nose:9},d:'Рядом с тобой тепло и спокойно. Обнимешь, накормишь и выслушаешь — всем бы такого друга.',t:['добрый','надёжный','уютный']},
+ {id:'dragon',name:'Озорной дракончик',v:[2,0,2,0],kind:'a',bg:'#d6f0ff',o:{ears:'dragon',c:'#5fd38a',muzzle:'#b9f3cf',mood:'normal',mouth:'grin',nose:4},d:'Ты огонь в прямом смысле. Скорость, шум, приключения — скучно рядом с тобой не бывает.',t:['энергичный','бесстрашный','весёлый']},
+ {id:'owl',name:'Мудрая сова',v:[-2,-2,-1,-1],kind:'a',bg:'#eadcff',o:{ears:'owl',c:'#9a7b5b',c2:'#e9d6b8',mood:'normal'},d:'Ты знаешь ответ раньше, чем прозвучит вопрос. Тихая, внимательная и очень умная.',t:['мудрая','спокойная','наблюдательная']},
+ {id:'pirate',name:'Весёлый пират',v:[2,0,2,2],kind:'h',bg:'#d6f0ff',o:{style:'short',hair:'#2a1a12',skin:SK.warm,shirt:'#2f2f4f',mood:'normal',mouth:'grin',extra:A.pirate},d:'Команда, корабль и горизонт — вот твоё счастье. Поёшь громче всех и первым прыгаешь за сокровищем.',t:['душа компании','рисковый','щедрый']},
+ {id:'bunny',name:'Застенчивый зайчик',v:[-1,1,-2,-1],kind:'a',bg:'#ffd6e6',o:{ears:'bunny',c:'#f4f0f6',muzzle:'#fff',mood:'shy',mouth:'small',nose:5},d:'Ты тихий, но очень чуткий. Замечаешь то, что другие пропускают, и дружишь крепко и надолго.',t:['нежный','чуткий','верный']},
+ {id:'knight',name:'Благородный рыцарь',v:[0,0,2,1],kind:'h',bg:'#eadcff',o:{style:'short',hair:'#c48a3a',shirt:'#5b7bd8',mood:'normal',mouth:'smile',extra:A.knight},d:'Слово для тебя — закон. Защищаешь слабых, держишь обещания и не отступаешь.',t:['честный','сильный','надёжный']},
+ {id:'witch',name:'Загадочная волшебница',v:[-1,0,1,-2],kind:'h',bg:'#eadcff',o:{style:'long',hair:'#1f1640',skin:SK.light,shirt:'#5b3aa8',mood:'side',mouth:'smirk',extra:A.witch()},d:'У тебя свой мир и свои правила. Говоришь мало, но если колдуешь — все ахают.',t:['таинственная','независимая','сильная']},
+ {id:'cat',name:'Ворчливый кот',v:[-2,-1,0,-2],kind:'a',bg:'#fff1a8',o:{ears:'cat',c:'#9aa3b5',lid:'#9aa3b5',muzzle:'#e8ecf3',mood:'grumpy',mouth:'flat',whisk:1,nose:5},d:'Ты любишь покой, мягкий диван и чтобы никто не трогал. Но своих — защитишь когтями.',t:['независимый','честный','с характером']},
+ {id:'dog',name:'Верный пёс',v:[1,2,1,2],kind:'a',bg:'#ffe9b8',o:{ears:'dog',c:'#f0c27a',c2:'#a8693a',muzzle:'#fff3dc',mood:'happy',mouth:'grin',nose:9},d:'Твоё сердце размером с дом. Радуешься друзьям как в первый раз и всегда приходишь на помощь.',t:['преданный','радостный','добрый']},
+ {id:'robot',name:'Маленький робот',v:[-1,-2,-1,1],kind:'a',bg:'#d6f0ff',o:{ears:'robot',c:'#c9d3e0'},d:'Логика, порядок и немножко неуклюжести. Учишься чувствам — и получается очень трогательно.',t:['умный','точный','милый']},
+ {id:'fairy',name:'Лесная фея',v:[0,2,-1,0],kind:'h',bg:'#dcf9e8',o:{style:'bun',hair:'#f2c94c',shirt:'#5fe3a1',mood:'happy',mouth:'smile',extra:A.leaf},d:'Ты миришь, лечишь и делаешь мир красивее. Цветы и люди рядом с тобой расцветают.',t:['заботливая','светлая','мягкая']},
+ {id:'queen',name:'Ледяная королева',v:[-2,-1,1,-1],kind:'h',bg:'#d6f0ff',o:{style:'long',hair:'#eef6ff',skin:'#ffe6d6',shirt:'#6cc4f0',mood:'normal',mouth:'small',extra:A.icecrown},d:'Холодная голова и горячее сердце, спрятанное глубоко. Решения принимаешь твёрдо и красиво.',t:['сильная','собранная','гордая']},
+ {id:'penguin',name:'Неуклюжий пингвин',v:[1,1,-1,2],kind:'a',bg:'#d6f0ff',o:{ears:'penguin',c:'#2a2a3f',mood:'happy'},d:'Падаешь, смеёшься и встаёшь снова. Компания без тебя — не компания.',t:['смешной','дружелюбный','оптимист']},
+ {id:'mouse',name:'Мышонок-сыщик',v:[0,-2,1,0],kind:'a',bg:'#fff1a8',o:{ears:'mouse',c:'#b9b2c4',muzzle:'#efeaf4',mood:'side',mouth:'smirk',whisk:1,nose:5,extra:`<circle cx="150" cy="160" r="16" fill="#d6f0ff" stroke="#6b4a2a" stroke-width="5"/><path d="M138 172 L120 190" stroke="#6b4a2a" stroke-width="7" stroke-linecap="round"/>`},d:'Маленький, но самый внимательный. Любую загадку распутаешь по крошкам и следам.',t:['внимательный','умный','смелый']},
+ {id:'frog',name:'Лягушонок-путешественник',v:[1,1,1,-2],kind:'a',bg:'#dcf9e8',o:{ears:'frog',c:'#7fd858',mood:'normal',mouth:'grin',nose:3,extra:`<path d="M66 150 Q100 140 134 150" stroke="#ffb84d" stroke-width="0"/><rect x="128" y="138" width="34" height="26" rx="6" fill="#c48a3a" stroke="#2a1240" stroke-width="3"/>`},d:'Рюкзак всегда собран. Любишь новые места, а дома тебя ждут открытки со всего света.',t:['свободный','открытый','лёгкий']},
+ {id:'astro',name:'Капитан-космонавт',v:[1,-1,2,1],kind:'h',bg:'#eadcff',o:{style:'short',hair:'#3a2a1a',skin:SK.tan,shirt:'#f2f2f7',mood:'normal',mouth:'smile',extra:A.space},d:'Звёзды для тебя — просто следующий шаг. Ведёшь команду туда, где ещё никто не был.',t:['лидер','смелый','целеустремлённый']},
+ {id:'sloth',name:'Ленивец-философ',v:[-2,1,-1,0],kind:'a',bg:'#dcf9e8',o:{ears:'none',c:'#b89a78',mask:'#7a5a3f',muzzle:'#ead7c0',mood:'happy',mouth:'smile',nose:6},d:'Ты никуда не спешишь — и поэтому видишь главное. Рядом с тобой всем становится спокойнее.',t:['спокойный','мудрый','добрый']},
+ {id:'jester',name:'Принц-весельчак',v:[2,1,0,2],kind:'h',bg:'#ffe9b8',o:{style:'short',hair:'#f2c94c',shirt:'#ff5f8f',mood:'happy',mouth:'grin',extra:A.jester},d:'Шутка, песня и фокус всегда наготове. Твоя миссия — чтобы все вокруг смеялись.',t:['весёлый','яркий','добрый']},
+ {id:'herbal',name:'Ведьмочка-травница',v:[-1,1,0,-1],kind:'h',bg:'#dcf9e8',o:{style:'curly',hair:'#b5452f',shirt:'#3fae6a',mood:'happy',mouth:'small',extra:A.witch('#3a7a4a')},d:'Знаешь, какая травка от грусти, а какая от простуды. Тихая магия — твоя сила.',t:['заботливая','мудрая','тёплая']},
+ {id:'mermaid',name:'Морская мечтательница',v:[0,1,1,-1],kind:'h',bg:'#d6f0ff',o:{style:'long',hair:'#ff7fa0',shirt:'#2fc7b5',mood:'side',mouth:'smile',extra:A.shell},d:'Тебя тянет туда, где ты ещё не была. Мечтаешь смело и плывёшь против течения.',t:['мечтательная','смелая','нежная']},
+ {id:'raccoon',name:'Енот-проказник',v:[2,-1,1,0],kind:'a',bg:'#fff1a8',o:{ears:'round',c:'#9a97a6',c2:'#5a566a',mask:'#3a3648',muzzle:'#efeaf4',mood:'normal',mouth:'grin',nose:6},d:'Где ты — там шалость и смех. Залезешь куда угодно и обязательно найдёшь что-то интересное.',t:['озорной','ловкий','любопытный']}
+];
+// ---------- 12 вопросов ----------
+const Q=[
+ ['Выходной день. Что выбираешь?',[['🏕','Поход и приключения',{e:2,b:1}],['🎉','Праздник с друзьями',{s:2,e:1}],['📚','Плед, книга и чай',{e:-2,s:-1}],['🔧','Смастерить что-то новое',{h:-2}]]],
+ ['Друг грустит. Ты…',[['🤗','Обнимаю и слушаю',{h:2,s:1}],['😂','Смешу, пока не улыбнётся',{e:2,s:1}],['🧩','Помогаю решить проблему',{h:-2}],['🍪','Тихо приношу вкусное',{h:1,e:-1}]]],
+ ['На пути — тёмная пещера.',[['⚔️','Захожу первым',{b:2}],['🔦','Сначала ищу фонарь',{b:-1,h:-1}],['👫','Зову всех с собой',{s:2}],['🙈','Лучше обойду',{b:-2}]]],
+ ['Какую суперсилу возьмёшь?',[['🔥','Огонь и скорость',{e:2,b:1}],['🧠','Знать всё на свете',{h:-2,e:-1}],['💖','Лечить и мирить',{h:2}],['👻','Невидимость',{s:-2}]]],
+ ['В команде ты…',[['🚩','Веду за собой',{b:1,s:1,e:1}],['💡','Придумываю идеи',{h:-1,e:1}],['🛡','Берегу всех',{h:2,b:-1}],['🐾','Лучше сам по себе',{s:-2}]]],
+ ['Любимое время суток?',[['🌅','Утро',{e:1,b:1}],['☀️','День',{s:1,e:1}],['🌇','Вечер',{h:1,e:-1}],['🌙','Ночь',{s:-1,h:-1}]]],
+ ['Тебе дарят карту сокровищ.',[['🏴‍☠️','Сразу в путь!',{b:2,e:1}],['🔍','Проверю, не подделка ли',{h:-2,b:-1}],['🗺','Зову друзей в поход',{s:2}],['🖼','Повешу на стену',{e:-2,h:1}]]],
+ ['Что тебя бесит?',[['🐌','Скука и ожидание',{e:2}],['😤','Несправедливость',{h:1,b:1}],['🔊','Шум и толпа',{s:-2,e:-1}],['🤯','Глупые ошибки',{h:-2}]]],
+ ['Какого питомца заведёшь?',[['🐉','Дракона',{b:2}],['🐱','Кота',{s:-1,e:-1}],['🐶','Собаку',{s:2,h:1}],['🦉','Сову',{h:-2,e:-1}]]],
+ ['Ты попал в волшебный мир. Первым делом…',[['🏰','Иду знакомиться с королём',{s:2,b:1}],['✨','Учусь колдовать',{h:-1,e:1}],['🌲','Гуляю по лесу один',{s:-2,h:1}],['🍰','Ищу, где вкусно кормят',{e:-1,h:1}]]],
+ ['Твой девиз?',[['🚀','Вперёд, без страха!',{b:2,e:1}],['🤔','Сначала подумай',{b:-2,h:-1}],['🥳','Вместе веселее',{s:2}],['🌷','Доброта спасёт мир',{h:2}]]],
+ ['Какой цвет ближе?',[['🔴','Красный',{e:2,b:1}],['🔵','Синий',{h:-1,e:-1}],['🟢','Зелёный',{h:1,s:-1}],['🟡','Жёлтый',{s:2,e:1}]]]
+];
+const K=['e','h','b','s'];let SC=1.6;
+function match(ans){
+  // z-оценка по каждой шкале: случайные ответы дают всех героев примерно поровну
+  const sum={e:0,h:0,b:0,s:0},mu={e:0,h:0,b:0,s:0},va={e:0,h:0,b:0,s:0};
+  Q.forEach((q,i)=>{K.forEach(k=>{const xs=q[1].map(a=>a[2][k]||0),m=xs.reduce((a,b)=>a+b,0)/4;mu[k]+=m;va[k]+=xs.reduce((a,b)=>a+b*b,0)/4-m*m}); if(ans[i]!=null){const d=q[1][ans[i]][2];K.forEach(k=>sum[k]+=d[k]||0)}});
+  const u=K.map(k=>va[k]?(sum[k]-mu[k])/Math.sqrt(va[k])*SC:0);
+  let best=C[0],bd=1e9;C.forEach(c=>{const d=c.v.reduce((a,v,j)=>a+(v-u[j])**2,0);if(d<bd){bd=d;best=c}});return best;
+}
+// ---------- Экран ----------
+const $=s=>document.querySelector(s);let i=0,ans=Array(Q.length).fill(null),cur=null;
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo({top:0,behavior:'instant'})}
+$('#parade').innerHTML=['princess','fox','dragon','owl','dog','robot'].map(id=>`<div class="mini">${art(C.find(c=>c.id===id),1)}</div>`).join('');
+function render(){
+  const q=Q[i];$('#qn').textContent=(i+1)+' из '+Q.length;$('#bar').style.width=((i)/Q.length*100+100/Q.length/2)+'%';$('#prev').disabled=i===0;
+  $('#q').textContent=q[0];
+  $('#ans').innerHTML=q[1].map((a,k)=>`<button class="ans${ans[i]===k?' pick':''}" data-k="${k}"><span class="em">${a[0]}</span><span>${a[1]}</span></button>`).join('');
+  const s=$('#s-quiz');s.style.animation='none';s.offsetHeight;s.style.animation='';
+}
+$('#ans').onclick=e=>{const b=e.target.closest('.ans');if(!b)return;ans[i]=+b.dataset.k;b.classList.add('pick');setTimeout(()=>{if(i<Q.length-1){i++;render()}else finish()},260)};
+$('#prev').onclick=()=>{if(i>0){i--;render()}};
+$('#go').onclick=()=>{i=0;ans=Array(Q.length).fill(null);show('s-quiz');render()};
+$('#again').onclick=()=>{history.replaceState(null,'',location.pathname);$('#go').click()};
+function finish(){const c=match(ans);history.replaceState(null,'',location.pathname+'#r='+c.id);show('s-wait');setTimeout(()=>{result(c,false);confetti()},matchMedia('(prefers-reduced-motion: reduce)').matches?200:1400)}
+function result(c,shared){
+  cur=c;$('#kick').textContent=shared?'Твой друг —':'Ты —';$('#rname').textContent=c.name;$('#rart').innerHTML=art(c);$('#rdesc').textContent=c.d;
+  $('#rchips').innerHTML=c.t.map(x=>`<span class="chip">${x}</span>`).join('');
+  $('#again').innerHTML=shared?'✨ Пройти самому':'🔄 Ещё раз';
+  $('#all').innerHTML=C.map(x=>`<div class="cell${x.id===c.id?' me':''}">${art(x,1)}${x.name}</div>`).join('');
+  show('s-res');
+}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),2200)}
+$('#share').onclick=async()=>{
+  const url=location.origin+location.pathname+'#r='+cur.id,text='Я в мульт-тесте Астролесья — «'+cur.name+'»! А ты кто?';
+  try{if(navigator.share){await navigator.share({title:'Какой ты персонаж из мультика?',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text+' '+url);toast('Ссылка скопирована')}catch(e){prompt('Скопируй ссылку:',url)}
+};
+$('#save').onclick=()=>{
+  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#ffd6e6');g.addColorStop(.5,'#fff1a8');g.addColorStop(1,'#d6f0ff');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const r=x.createLinearGradient(0,0,W,0);['#ff5f8f','#ffb84d','#ffe45c','#5fe3a1','#4fc3ff','#a879ff'].forEach((c,k)=>r.addColorStop(k/5,c));x.fillStyle=r;x.fillRect(0,0,W,28);x.fillRect(0,H-28,W,28);
+  const img=new Image();img.onload=()=>{
+    x.drawImage(img,190,250,700,700);x.fillStyle='#2a1240';x.textAlign='center';
+    x.font='800 48px Nunito, sans-serif';x.fillText('Я в мульт-тесте —',W/2,150);
+    x.font='900 '+(cur.name.length>18?66:82)+'px Nunito, sans-serif';x.fillText(cur.name,W/2,1060);
+    x.font='800 40px Nunito, sans-serif';x.fillText(cur.t.join(' · '),W/2,1140);
+    x.fillStyle='#5b4a73';x.font='800 34px Nunito, sans-serif';x.fillText('А ты кто? · Астролесье',W/2,1240);
+    const a=document.createElement('a');a.download='mult-test-'+cur.id+'.png';a.href=cv.toDataURL('image/png');a.click();toast('Картинка сохранена');
+  };
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(art(cur));
+};
+function confetti(){const box=$('#conf'),cols=['#ff5f8f','#ffb84d','#ffe45c','#5fe3a1','#4fc3ff','#a879ff'];if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  for(let k=0;k<70;k++){const p=document.createElement('i');p.style.left=Math.random()*100+'vw';p.style.background=cols[k%6];p.style.animationDuration=(1.6+Math.random()*1.8)+'s';p.style.animationDelay=Math.random()*.4+'s';box.appendChild(p)}setTimeout(()=>box.innerHTML='',4000)}
+// ссылка от друга: #r=fox
+(function(){const m=location.hash.match(/r=([a-z]+)/);if(m){const c=C.find(x=>x.id===m[1]);if(c)result(c,true)}})();
+window.__mult={C,Q,match,setSC:v=>SC=v};
+</script>
+</body>
+</html>
