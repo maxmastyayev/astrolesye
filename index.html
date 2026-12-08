@@ -236,6 +236,19 @@ body{background:radial-gradient(ellipse at 15% 13%,#584a792a 0,transparent 42%),
  .filter{font-size:14px!important;padding:11px 13px!important}
 }
 
+/* 08.12 Зануда: весь текст главной от 16px, имена от 18px, коды с карточек убраны */
+.navlinks,.navlinks a,#types .count,#soundToggle.sound-toggle,.footer,.footer *{font-size:16px!important}
+.navlinks .navcta{font-size:16px!important}
+.filter,.toast{font-size:16px!important}
+#grid .card .cardtop{display:none!important}
+#grid .card .charname{font-size:18px!important}
+#grid .card .card-action,#grid .card .card-action span{font-size:16px!important}
+@media(max-width:620px){
+ #grid .card .charname{font-size:18px!important}
+ #grid .card h3{font-size:20px!important}
+ .filter{font-size:16px!important;padding:11px 13px!important}
+}
+
 /* движение 2026-12-08: появление, волна карточек, наклон */
 @keyframes riseIn{from{opacity:0;transform:translateY(22px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 .hero h1{animation:riseIn .9s cubic-bezier(.2,.8,.2,1) both}
