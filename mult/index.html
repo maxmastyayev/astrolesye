@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Какой ты персонаж из мультика? — Астролесье</title>
-<meta name="description" content="12 весёлых вопросов — и ты узнаешь, какой ты персонаж из мультика. 24 героя, бесплатно, 2 минуты.">
-<meta property="og:title" content="Какой ты персонаж из мультика?">
-<meta property="og:description" content="12 вопросов, 2 минуты, 24 героя. Пройди тест в Астролесье.">
+<title>Какой ты герой из мультика? — Астролесье</title>
+<meta name="description" content="12 вопросов о характере — и ты узнаешь, какой ты герой из мультика. Винни-Пух, Эльза, Луффи, Тоторо и ещё 20 героев.">
+<meta property="og:title" content="Какой ты герой из мультика?">
+<meta property="og:description" content="12 вопросов о характере, 2 минуты, 24 героя из разных мультиков.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://maxmastyayev.github.io/astrolesye/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,7 +52,8 @@ h1 .rb{background:linear-gradient(90deg,var(--pink),var(--orange) 30%,var(--gree
 .ans:active,.ans.pick{transform:translateY(5px);box-shadow:0 1px 0 var(--ink);background:var(--yellow)}
 .res{text-align:center}
 .res .kicker{font-size:22px;font-weight:800;color:var(--ink2);margin-top:6px}
-.res h2{font-weight:900;font-size:clamp(42px,7vw,72px);line-height:1.05;margin:6px 0 10px}
+.res h2{font-weight:900;font-size:clamp(42px,7vw,72px);line-height:1.05;margin:6px 0 4px}
+.src{font-size:clamp(18px,2.2vw,22px);color:var(--ink2);margin-bottom:6px}
 .hero{width:min(340px,78vw);height:min(340px,78vw);margin:6px auto 4px;animation:bob 3.4s ease-in-out infinite;filter:drop-shadow(0 18px 20px #2a124030)}
 .desc{font-size:clamp(21px,2.6vw,25px);line-height:1.45;max-width:640px;margin:8px auto 18px}
 .chips{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:28px}
@@ -87,6 +88,11 @@ h1 .rb{background:linear-gradient(90deg,var(--pink),var(--orange) 30%,var(--gree
 @keyframes gather{from{transform:translate(-50%,-50%) rotate(var(--a)) translateX(120px) rotate(calc(-1*var(--a))) scale(1.2);opacity:0}30%{opacity:1}to{transform:translate(-50%,-50%) rotate(calc(var(--a) + 240deg)) translateX(0) scale(.4);opacity:.2}}
 .wait p{font-size:clamp(24px,5vw,32px);font-weight:800}
 @media(prefers-reduced-motion:reduce){.ans,#rart svg,.wait .orb i{animation:none!important}}
+.parade .mini svg,.track .mini svg{width:100%;height:100%;display:block}
+.reel{display:none;width:min(760px,100%);margin:0 auto 22px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.track{display:flex;gap:16px;width:max-content;padding:26px 0}.track .mini{width:120px;height:120px;flex:none}
+.gs .reel{display:block}.gs .wait .orb{display:none}.gs .wait{padding-top:12vh}
+.gs .ans,.gs #rart svg,.gs .parade .mini,.gs .hero{animation:none}
 </style>
 </head>
 <body>
@@ -94,8 +100,8 @@ h1 .rb{background:linear-gradient(90deg,var(--pink),var(--orange) 30%,var(--gree
 <div class="top"><a class="back" href="../">← Астролесье</a><span class="logo">МУЛЬТ-ТЕСТ</span></div>
 <main class="wrap">
   <section class="screen on" id="s-start">
-    <h1>Какой ты персонаж<br><span class="rb">из мультика?</span></h1>
-    <p class="sub">12 вопросов · 2 минуты · 24 героя</p>
+    <h1>Какой ты герой<br><span class="rb">из мультика?</span></h1>
+    <p class="sub">12 вопросов о характере · 2 минуты · 24 героя</p>
     <div class="parade" id="parade"></div>
     <button class="big" id="go">Начать тест ✨</button>
   </section>
@@ -105,10 +111,11 @@ h1 .rb{background:linear-gradient(90deg,var(--pink),var(--orange) 30%,var(--gree
     <h2 class="q" id="q"></h2>
     <div class="answers" id="ans"></div>
   </section>
-  <section class="screen wait" id="s-wait"><div class="orb"><i style="--a:0deg">⭐</i><i style="--a:45deg">✨</i><i style="--a:90deg">🌟</i><i style="--a:135deg">💫</i><i style="--a:180deg">⭐</i><i style="--a:225deg">✨</i><i style="--a:270deg">🌟</i><i style="--a:315deg">💫</i></div><p>Собираем твоего героя…</p></section>
+  <section class="screen wait" id="s-wait"><div class="reel" id="reel"><div class="track" id="track"></div></div><div class="orb"><i style="--a:0deg">⭐</i><i style="--a:45deg">✨</i><i style="--a:90deg">🌟</i><i style="--a:135deg">💫</i><i style="--a:180deg">⭐</i><i style="--a:225deg">✨</i><i style="--a:270deg">🌟</i><i style="--a:315deg">💫</i></div><p>Собираем твоего героя…</p></section>
   <section class="screen res" id="s-res">
     <div class="kicker" id="kick">Ты —</div>
     <h2 id="rname"></h2>
+    <p class="src" id="rsrc"></p>
     <div class="hero" id="rart"></div>
     <p class="desc" id="rdesc"></p>
     <div class="chips" id="rchips"></div>
@@ -118,21 +125,89 @@ h1 .rb{background:linear-gradient(90deg,var(--pink),var(--orange) 30%,var(--gree
       <button class="btn" id="again">🔄 Ещё раз</button>
     </div>
     <a class="cross" href="../"><b>А кто ты в Астролесье?</b>Большой тест: 40 вопросов, 32 сказочных героя →</a>
-    <h3 class="allt">Все 24 героя</h3>
+    <h3 class="allt">Все 24 героя теста</h3>
     <div class="all" id="all"></div>
   </section>
 </main>
-<p class="foot">Все герои — авторские образы Астролесья. Тест для настроения, а не диагноз.</p>
+<p class="foot">Фан-тест для настроения, а не диагноз. Рисунки наши, не официальные. Права на героев — у их авторов и студий; тест с ними не связан.</p>
 <div class="toast" id="toast">Ссылка скопирована</div>
 <div class="conf" id="conf"></div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+<script>
+// ---------- Движение на GSAP (если библиотека не загрузилась — работает CSS-запас) ----------
+window.FX=(function(){
+  if(!window.gsap||matchMedia('(prefers-reduced-motion: reduce)').matches)return null;
+  const hasDraw=!!window.DrawSVGPlugin;if(hasDraw)gsap.registerPlugin(DrawSVGPlugin);
+  document.documentElement.classList.add('gs');
+  const q=s=>document.querySelector(s),qa=(s,r)=>[...(r||document).querySelectorAll(s)];
+  const vis=el=>el.getClientRects().length>0;
+  // моргание: случайный видимый герой раз в 1,5–4 с
+  (function blink(){
+    const eyes=qa('.ey').filter(vis);
+    if(eyes.length){const n=Math.random()<.3?eyes:[eyes[Math.floor(Math.random()*eyes.length)]];
+      gsap.to(n,{scaleY:.08,transformOrigin:'50% 50%',duration:.07,yoyo:true,repeat:1,ease:'power1.in'})}
+    gsap.delayedCall(1.5+Math.random()*2.5,blink);
+  })();
+  const breathe=fig=>gsap.to(fig,{scaleY:1.03,scaleX:.985,y:-3,transformOrigin:'50% 92%',duration:1.7,yoyo:true,repeat:-1,ease:'sine.inOut'});
+  return{
+    parade(){
+      const m=qa('.parade .mini');
+      gsap.from(m,{y:70,scale:.3,autoAlpha:0,duration:.7,ease:'back.out(2.2)',stagger:.09});
+      m.forEach((el,k)=>gsap.to(el,{y:-10,rotation:k%2?3:-3,duration:1.4+k*.13,yoyo:true,repeat:-1,ease:'sine.inOut',delay:.8+k*.1}));
+      qa('.parade .fig').forEach(breathe);
+    },
+    quiz(){
+      gsap.fromTo('#q',{y:18,autoAlpha:0},{y:0,autoAlpha:1,duration:.35,ease:'power2.out'});
+      gsap.fromTo('#ans .ans',{y:26,scale:.94,autoAlpha:0},{y:0,scale:1,autoAlpha:1,duration:.42,ease:'back.out(1.8)',stagger:.06,clearProps:'transform'});
+    },
+    // «рулетка»: ряд героев едет и останавливается на твоём, остальные гаснут
+    reel(c,done){
+      const box=q('#reel'),tr=q('#track'),pool=C.filter(x=>x.id!==c.id).sort(()=>Math.random()-.5).slice(0,14),W=11;
+      pool.splice(W,0,c);
+      tr.innerHTML=pool.map(x=>`<div class="mini">${art(x,1)}</div>`).join('');
+      const items=qa('.mini',tr),step=items[1].offsetLeft-items[0].offsetLeft,iw=items[0].offsetWidth;
+      const mid=box.clientWidth/2-iw/2;
+      gsap.set(items,{autoAlpha:1,scale:1,filter:'grayscale(0)'});
+      const tl=gsap.timeline({onComplete:done});
+      tl.fromTo(tr,{x:mid+step*2},{x:mid-W*step,duration:2.1,ease:'power4.out'})
+        .to(items.filter((_,k)=>k!==W),{autoAlpha:.25,scale:.82,filter:'grayscale(1)',duration:.35},'-=.25')
+        .to(items[W],{scale:1.28,y:-6,duration:.45,ease:'back.out(3)'},'<')
+        .to({},{duration:.45});
+    },
+    // результат: фон, контур линиями, заливка, приземление, дыхание
+    reveal(){
+      const svg=q('#rart svg');if(!svg)return;
+      gsap.killTweensOf(qa('#rart *'));
+      const fig=svg.querySelector('.fig'),bg=svg.querySelector('.bgc'),sp=svg.querySelector('.sp');
+      const shapes=qa('path,circle,ellipse,rect,line',fig);
+      const stroked=shapes.filter(el=>{const s=getComputedStyle(el).stroke;return s&&s!=='none'&&parseFloat(getComputedStyle(el).strokeWidth)>0});
+      const flat=shapes.filter(el=>!stroked.includes(el));
+      const tl=gsap.timeline();
+      tl.from(bg,{scale:0,transformOrigin:'50% 50%',duration:.5,ease:'back.out(1.6)'});
+      if(sp)tl.from(sp.children,{scale:0,rotation:-90,transformOrigin:'50% 50%',stagger:.08,duration:.4,ease:'back.out(3)'},'<.2');
+      if(hasDraw&&stroked.length){
+        tl.from(stroked,{drawSVG:0,fillOpacity:0,duration:.75,ease:'power1.inOut',stagger:{amount:.35}},'<.05')
+          .to(stroked,{fillOpacity:1,duration:.35},'-=.15')
+          .from(flat,{autoAlpha:0,duration:.35,stagger:{amount:.2}},'<');
+      }else tl.from(shapes,{autoAlpha:0,duration:.5,stagger:{amount:.3}},'<');
+      tl.fromTo(fig,{y:0,scaleX:1,scaleY:1},{keyframes:[{y:-26,duration:.22,ease:'power2.out'},{y:0,duration:.2,ease:'power2.in'},{scaleX:1.1,scaleY:.88,duration:.1,transformOrigin:'50% 92%'},{scaleX:.96,scaleY:1.05,duration:.14},{scaleX:1,scaleY:1,duration:.3,ease:'elastic.out(1,.5)'}]})
+        .add(()=>breathe(fig));
+      gsap.from(['#kick','#rname','#rsrc'],{y:24,autoAlpha:0,duration:.45,stagger:.08,ease:'back.out(2)'});
+      gsap.from('#rchips .chip',{scale:0,autoAlpha:0,duration:.4,stagger:.08,delay:1.1,ease:'back.out(2.5)'});
+      gsap.from('#rdesc',{y:16,autoAlpha:0,duration:.5,delay:.9});
+    }
+  };
+})();
+</script>
 <script>
 // ---------- Рисунки: собственные образы «в духе мультиков» ----------
 const SK={light:'#ffd9b8',warm:'#f2b98f',tan:'#d99a6c'};
 function eyes(x1,x2,y,r,mood,col){
   col=col||'#2a1240';
-  if(mood==='happy')return `<path d="M${x1-r} ${y+2} Q${x1} ${y-r-2} ${x1+r} ${y+2}" stroke="${col}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M${x2-r} ${y+2} Q${x2} ${y-r-2} ${x2+r} ${y+2}" stroke="${col}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  if(mood==='happy')return `<g class="ey"><path d="M${x1-r} ${y+2} Q${x1} ${y-r-2} ${x1+r} ${y+2}" stroke="${col}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M${x2-r} ${y+2} Q${x2} ${y-r-2} ${x2+r} ${y+2}" stroke="${col}" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
   const one=x=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*1.15}" fill="#fff" stroke="${col}" stroke-width="2.5"/><circle cx="${x+(mood==='side'?r*.35:0)}" cy="${y+(mood==='shy'?r*.35:r*.1)}" r="${r*.62}" fill="${col}"/><circle cx="${x+r*.25+(mood==='side'?r*.35:0)}" cy="${y-r*.3+(mood==='shy'?r*.35:0)}" r="${r*.24}" fill="#fff"/>`+(mood==='grumpy'?`<path d="M${x-r-2} ${y-r*.2} L${x+r+2} ${y-r*.2} L${x+r+2} ${y-r*1.4} L${x-r-2} ${y-r*1.4}Z" fill="var(--lid)"/><line x1="${x-r-2}" y1="${y-r*.2}" x2="${x+r+2}" y2="${y-r*.2}" stroke="${col}" stroke-width="3"/>`:'');
-  return one(x1)+one(x2);
+  return `<g class="ey">${one(x1)+one(x2)}</g>`;
 }
 function mouth(x,y,t,col){
   col=col||'#2a1240';
@@ -175,7 +250,7 @@ function animal(o){
    mouse:`<circle cx="54" cy="58" r="32" fill="${c}" stroke="#2a1240" stroke-width="3"/><circle cx="146" cy="58" r="32" fill="${c}" stroke="#2a1240" stroke-width="3"/><circle cx="54" cy="58" r="19" fill="#ffb3c8"/><circle cx="146" cy="58" r="19" fill="#ffb3c8"/>`,
    bunny:`<ellipse cx="78" cy="38" rx="14" ry="40" fill="${c}" stroke="#2a1240" stroke-width="3" transform="rotate(-10 78 38)"/><ellipse cx="124" cy="40" rx="14" ry="40" fill="${c}" stroke="#2a1240" stroke-width="3" transform="rotate(25 124 60)"/><ellipse cx="78" cy="40" rx="6" ry="28" fill="#ffb3c8" transform="rotate(-10 78 38)"/>`,
    dog:`<ellipse cx="54" cy="102" rx="18" ry="36" fill="${c2}" stroke="#2a1240" stroke-width="3" transform="rotate(18 54 102)"/><ellipse cx="146" cy="102" rx="18" ry="36" fill="${c2}" stroke="#2a1240" stroke-width="3" transform="rotate(-18 146 102)"/>`,
-   dragon:`<path d="M70 70 Q60 40 74 26 Q76 48 86 62Z" fill="#ffe45c" stroke="#2a1240" stroke-width="3"/><path d="M130 70 Q140 40 126 26 Q124 48 114 62Z" fill="#ffe45c" stroke="#2a1240" stroke-width="3"/><path d="M92 60 L100 44 L108 60Z" fill="#ff8a3d"/>`,
+   dragon:`<path d="M64 84 Q34 52 44 30 Q62 50 84 64Z" fill="${c}" stroke="#14141c" stroke-width="3"/><path d="M136 84 Q166 52 156 30 Q138 50 116 64Z" fill="${c}" stroke="#14141c" stroke-width="3"/><path d="M78 70 Q70 52 76 42 Q84 56 90 64Z" fill="${c}" stroke="#14141c" stroke-width="3"/><path d="M122 70 Q130 52 124 42 Q116 56 110 64Z" fill="${c}" stroke="#14141c" stroke-width="3"/>`,
    owl:`<path d="M58 70 L54 36 L84 60Z" fill="${c}" stroke="#2a1240" stroke-width="3" stroke-linejoin="round"/><path d="M142 70 L146 36 L116 60Z" fill="${c}" stroke="#2a1240" stroke-width="3" stroke-linejoin="round"/>`,
    frog:`<circle cx="72" cy="66" r="22" fill="${c}" stroke="#2a1240" stroke-width="3"/><circle cx="128" cy="66" r="22" fill="${c}" stroke="#2a1240" stroke-width="3"/>`,
    robot:`<line x1="100" y1="58" x2="100" y2="32" stroke="#2a1240" stroke-width="4"/><circle cx="100" cy="28" r="8" fill="#ff5f8f" stroke="#2a1240" stroke-width="3"/>`,
@@ -190,60 +265,78 @@ function animal(o){
   if(o.mask)face+=`<path d="M56 98 Q78 84 100 100 Q122 84 144 98 Q140 120 118 116 Q100 108 82 116 Q60 120 56 98Z" fill="${o.mask}"/>`;
   if(o.muzzle)face+=`<ellipse cx="100" cy="130" rx="26" ry="18" fill="${o.muzzle}"/>`;
   face+= o.ears==='robot'?`<rect x="76" y="88" width="16" height="16" rx="4" fill="#5fe3a1"/><rect x="108" y="88" width="16" height="16" rx="4" fill="#5fe3a1"/><path d="M86 114 Q100 122 114 114" stroke="#5fe3a1" stroke-width="4" fill="none" stroke-linecap="round"/>`
-        : eyes(ex[0],ex[1],ey,o.ears==='frog'?11:o.ears==='owl'?11:9,o.mood);
+        : eyes(ex[0],ex[1],ey,o.ears==='frog'?11:o.ears==='owl'?11:(o.er||9),o.mood,o.ec);
   if(o.ears==='owl')face+=`<path d="M92 118 L108 118 L100 132Z" fill="#ffb84d" stroke="#2a1240" stroke-width="2.5" stroke-linejoin="round"/>`;
   else if(o.ears==='penguin')face+=`<path d="M88 120 L112 120 L100 134Z" fill="#ffb84d" stroke="#2a1240" stroke-width="2.5" stroke-linejoin="round"/>`+blush(72,128,124);
-  else if(o.ears!=='robot'){face+=`<ellipse cx="100" cy="${o.ears==='frog'?104:122}" rx="${o.nose||6}" ry="${(o.nose||6)*.75}" fill="#2a1240"/>`+mouth(100,o.ears==='frog'?110:130,o.mouth||'smile')+(o.ears==='frog'?blush(64,136,104):blush(70,130,124));}
+  else if(o.ears!=='robot'){face+=`<ellipse cx="100" cy="${o.ears==='frog'?104:122}" rx="${o.nose||6}" ry="${(o.nose||6)*.75}" fill="${o.nc||'#2a1240'}"/>`+mouth(100,o.ears==='frog'?110:130,o.mouth||'smile',o.mc)+(o.ears==='frog'?blush(64,136,104):blush(70,130,124));}
   if(o.whisk)face+=`<g stroke="#2a1240" stroke-width="2.5" stroke-linecap="round"><path d="M60 124 L38 118"/><path d="M60 130 L38 132"/><path d="M140 124 L162 118"/><path d="M140 130 L162 132"/></g>`;
   if(o.ears==='dragon')face+=`<path d="M60 150 Q100 170 140 150" stroke="#ff8a3d" stroke-width="0" fill="none"/>`;
   return `<g style="--lid:${L}">${o.under||''}${ears}${head}${face}${o.extra||''}</g>`;
 }
 const bgs=['#ffd6e6','#ffe9b8','#d6f0ff','#dcf9e8','#eadcff','#fff1a8'];
 function art(ch,small){
-  const inner=ch.kind==='h'?human(ch.o):animal(ch.o);
-  return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${ch.name}"><circle cx="100" cy="100" r="96" fill="${ch.bg}"/>${small?'':'<g fill="#fff" opacity=".9"><path d="M30 40 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/><path d="M168 34 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/><circle cx="172" cy="150" r="4"/></g>'}<g style="--lid:${ch.o.lid||ch.o.c||SK.light}">${inner}</g></svg>`;
+  const inner=ch.kind==='h'?human(ch.o):ch.kind==='r'?RAW[ch.o.raw]():animal(ch.o);
+  return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${ch.name}"><circle class="bgc" cx="100" cy="100" r="96" fill="${ch.bg}"/>${small?'':'<g class="sp" fill="#fff" opacity=".9"><path d="M30 40 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/><path d="M168 34 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/><circle cx="172" cy="150" r="4"/></g>'}<g class="fig" style="--lid:${ch.o.lid||ch.o.c||SK.light}">${inner}</g></svg>`;
 }
+const A2={
+straw:`<path d="M66 70 Q66 32 100 32 Q134 32 134 70Z" fill="#f2d27a" stroke="#b08a2a" stroke-width="3"/><path d="M67 58 Q100 50 133 58 L134 68 Q100 60 66 68Z" fill="#e8384f"/><ellipse cx="100" cy="72" rx="66" ry="13" fill="#f2d27a" stroke="#b08a2a" stroke-width="3"/><path d="M76 122 l12 0 M79 118 l0 8 M85 118 l0 8" stroke="#a8323a" stroke-width="2.5" stroke-linecap="round"/>`,
+bigbow:c=>`<path d="M100 62 Q72 34 66 60 Q70 86 100 66 Q130 86 134 60 Q128 34 100 62Z" fill="${c}" stroke="#7a1020" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="64" r="8" fill="${c}" stroke="#7a1020" stroke-width="3"/>`,
+band:c=>`<path d="M60 88 Q100 52 140 88" stroke="${c}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M122 66 Q106 50 104 64 Q108 76 122 70 Q138 82 140 66 Q138 50 122 66Z" fill="${c}" stroke="#7a1020" stroke-width="2.5"/>`,
+braid:`<g fill="#f3f0e6" stroke="#cfc6a6" stroke-width="2"><ellipse cx="140" cy="140" rx="12" ry="10"/><ellipse cx="137" cy="157" rx="11" ry="9"/><ellipse cx="133" cy="173" rx="10" ry="8"/></g><path d="M74 168 L100 178 L126 168" stroke="#bfe8ff" stroke-width="3" fill="none"/>`,
+scarf:`<path d="M58 104 Q60 140 90 150" stroke="#ff7fb0" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M142 104 Q140 140 110 150" stroke="#ff7fb0" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M52 106 Q48 50 100 50 Q152 50 148 106 Q140 72 100 72 Q60 72 52 106Z" fill="#ff7fb0" stroke="#c0407a" stroke-width="3"/><g fill="#fff"><circle cx="76" cy="66" r="3"/><circle cx="100" cy="58" r="3"/><circle cx="124" cy="66" r="3"/><circle cx="90" cy="64" r="2"/><circle cx="112" cy="62" r="2"/></g><path d="M88 150 L100 142 L112 150 L106 166 L100 156 L94 166Z" fill="#ff7fb0" stroke="#c0407a" stroke-width="2.5" stroke-linejoin="round"/>`,
+neck:`<path d="M80 168 Q100 178 120 168" stroke="#2f9fd8" stroke-width="4" fill="none"/><circle cx="100" cy="176" r="6" fill="#4fc3ff" stroke="#1f6f9a" stroke-width="2"/><path d="M64 70 Q100 60 136 70" stroke="#c0402a" stroke-width="4" fill="none"/>`,
+shells:`<path d="M58 186 Q62 150 100 150 Q138 150 142 186Z" fill="#ffd9b8"/><path d="M74 176 Q86 158 98 176Z" fill="#a879ff" stroke="#6a3fc0" stroke-width="2.5"/><path d="M102 176 Q114 158 126 176Z" fill="#a879ff" stroke="#6a3fc0" stroke-width="2.5"/>`,
+pin:`<line x1="82" y1="34" x2="122" y2="56" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/><circle cx="122" cy="56" r="4" fill="#e8384f"/>`,
+buzz:`<path d="M80 158 L100 178 L120 158Z" fill="#5fd38a" stroke="#2a8a5a" stroke-width="2"/><circle cx="100" cy="104" r="58" fill="#bfefff" opacity=".3" stroke="#fff" stroke-width="5"/><path d="M66 70 Q80 54 98 52" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9"/>`,
+merida:`<g fill="#d2491f"><circle cx="64" cy="58" r="14"/><circle cx="136" cy="58" r="14"/><circle cx="48" cy="140" r="13"/><circle cx="152" cy="140" r="13"/></g><path d="M70 168 L130 168" stroke="#c9a24a" stroke-width="3"/>`
+};
+const body=(c,s)=>`<path d="M50 192 Q54 140 100 140 Q146 140 150 192Z" fill="${c}" stroke="#2a1240" stroke-width="3"/>${s||''}`;
+const RAW={
+walle:()=>`<rect x="42" y="170" width="116" height="18" rx="9" fill="#5a566a" stroke="#2a1240" stroke-width="3"/><rect x="56" y="112" width="88" height="62" rx="6" fill="#e8b23a" stroke="#2a1240" stroke-width="3"/><rect x="68" y="124" width="64" height="16" rx="3" fill="#c48a2a"/><circle cx="76" cy="156" r="5" fill="#e8384f"/><rect x="94" y="88" width="12" height="26" fill="#9a9aa8" stroke="#2a1240" stroke-width="2.5"/><g class="ey"><rect x="56" y="52" width="42" height="36" rx="14" fill="#9a9aa8" stroke="#2a1240" stroke-width="3" transform="rotate(-8 77 70)"/><rect x="102" y="52" width="42" height="36" rx="14" fill="#9a9aa8" stroke="#2a1240" stroke-width="3" transform="rotate(8 123 70)"/><circle cx="78" cy="71" r="12" fill="#2a1240"/><circle cx="122" cy="71" r="12" fill="#2a1240"/><circle cx="82" cy="67" r="4" fill="#fff"/><circle cx="126" cy="67" r="4" fill="#fff"/></g>`,
+olaf:()=>`<path d="M68 150 L34 124 M44 132 L36 120 M132 150 L166 126 M156 134 L164 120" stroke="#6b4a2a" stroke-width="4" stroke-linecap="round" fill="none"/><ellipse cx="100" cy="166" rx="40" ry="30" fill="#fff" stroke="#2a1240" stroke-width="3"/><ellipse cx="100" cy="132" rx="26" ry="18" fill="#fff" stroke="#2a1240" stroke-width="3"/><circle cx="100" cy="128" r="3.5" fill="#2a1240"/><circle cx="100" cy="140" r="3.5" fill="#2a1240"/><path d="M100 52 L94 26 M100 52 L104 22 M100 52 L114 32" stroke="#6b4a2a" stroke-width="4" stroke-linecap="round"/><ellipse cx="100" cy="88" rx="42" ry="40" fill="#fff" stroke="#2a1240" stroke-width="3"/><path d="M74 70 Q82 64 90 68 M110 68 Q118 64 126 70" stroke="#2a1240" stroke-width="3.5" fill="none" stroke-linecap="round"/>${eyes(84,116,84,8,'normal')}<path d="M100 96 L136 102 L100 106Z" fill="#ff8a3d" stroke="#c0601a" stroke-width="2" stroke-linejoin="round"/>${mouth(100,112,'grin')}<rect x="95" y="110" width="10" height="8" rx="1" fill="#fff" stroke="#2a1240" stroke-width="1.5"/>`,
+totoro:()=>`<path d="M72 64 L64 18 L90 52Z" fill="#8f8f9c" stroke="#2a1240" stroke-width="3" stroke-linejoin="round"/><path d="M128 64 L136 18 L110 52Z" fill="#8f8f9c" stroke="#2a1240" stroke-width="3" stroke-linejoin="round"/><path d="M100 46 Q162 48 164 126 Q164 188 100 192 Q36 188 36 126 Q38 48 100 46Z" fill="#8f8f9c" stroke="#2a1240" stroke-width="3"/><ellipse cx="100" cy="146" rx="46" ry="40" fill="#f2ead8"/><path d="M80 130 l6 -6 6 6 M108 130 l6 -6 6 6 M94 146 l6 -6 6 6" stroke="#8f8f9c" stroke-width="3" fill="none" stroke-linecap="round"/><g class="ey"><circle cx="76" cy="88" r="12" fill="#fff" stroke="#2a1240" stroke-width="2.5"/><circle cx="124" cy="88" r="12" fill="#fff" stroke="#2a1240" stroke-width="2.5"/><circle cx="76" cy="88" r="5" fill="#2a1240"/><circle cx="124" cy="88" r="5" fill="#2a1240"/></g><ellipse cx="100" cy="90" rx="7" ry="4" fill="#2a1240"/><path d="M62 104 Q100 124 138 104" stroke="#2a1240" stroke-width="4" fill="none" stroke-linecap="round"/><g stroke="#2a1240" stroke-width="2.5" stroke-linecap="round"><path d="M56 98 L30 92"/><path d="M56 106 L30 108"/><path d="M144 98 L170 92"/><path d="M144 106 L170 108"/></g>`
+};
 // ---------- 24 героя (e — энергия, h — сердце/разум, b — смелость, s — общительность) ----------
 const C=[
- {id:'princess',name:'Храбрая принцесса',v:[1,1,2,1],kind:'h',bg:'#ffd6e6',o:{style:'long',hair:'#e0722f',shirt:'#ff5f8f',mood:'normal',mouth:'grin',extra:A.crown()},d:'Ты не ждёшь, пока тебя спасут. Сама берёшь меч, лошадь и друзей — и едешь туда, где страшно.',t:['смелая','честная','за своих горой']},
- {id:'fox',name:'Хитрый лис',v:[1,-1,1,-1],kind:'a',bg:'#ffe9b8',o:{ears:'fox',c:'#ff8a3d',muzzle:'#fff3e6',mood:'side',mouth:'smirk'},d:'Найдёшь лазейку там, где другие видят стену. Улыбаешься загадочно и всегда на шаг впереди.',t:['находчивый','обаятельный','быстрый']},
- {id:'inventor',name:'Мечтательный изобретатель',v:[0,-2,0,-1],kind:'h',bg:'#fff1a8',o:{style:'curly',hair:'#5b3a8a',shirt:'#ffb84d',mood:'side',mouth:'o',extra:A.goggles},d:'В голове сто идей, на столе двести винтиков. Из коробки и скотча соберёшь ракету.',t:['изобретательный','любопытный','упорный']},
- {id:'bear',name:'Добрый медведь',v:[-1,2,0,1],kind:'a',bg:'#dcf9e8',o:{ears:'round',c:'#b5793f',c2:'#e7b98a',muzzle:'#e7b98a',mood:'happy',mouth:'smile',nose:9},d:'Рядом с тобой тепло и спокойно. Обнимешь, накормишь и выслушаешь — всем бы такого друга.',t:['добрый','надёжный','уютный']},
- {id:'dragon',name:'Озорной дракончик',v:[2,0,2,0],kind:'a',bg:'#d6f0ff',o:{ears:'dragon',c:'#5fd38a',muzzle:'#b9f3cf',mood:'normal',mouth:'grin',nose:4},d:'Ты огонь в прямом смысле. Скорость, шум, приключения — скучно рядом с тобой не бывает.',t:['энергичный','бесстрашный','весёлый']},
- {id:'owl',name:'Мудрая сова',v:[-2,-2,-1,-1],kind:'a',bg:'#eadcff',o:{ears:'owl',c:'#9a7b5b',c2:'#e9d6b8',mood:'normal'},d:'Ты знаешь ответ раньше, чем прозвучит вопрос. Тихая, внимательная и очень умная.',t:['мудрая','спокойная','наблюдательная']},
- {id:'pirate',name:'Весёлый пират',v:[2,0,2,2],kind:'h',bg:'#d6f0ff',o:{style:'short',hair:'#2a1a12',skin:SK.warm,shirt:'#2f2f4f',mood:'normal',mouth:'grin',extra:A.pirate},d:'Команда, корабль и горизонт — вот твоё счастье. Поёшь громче всех и первым прыгаешь за сокровищем.',t:['душа компании','рисковый','щедрый']},
- {id:'bunny',name:'Застенчивый зайчик',v:[-1,1,-2,-1],kind:'a',bg:'#ffd6e6',o:{ears:'bunny',c:'#f4f0f6',muzzle:'#fff',mood:'shy',mouth:'small',nose:5},d:'Ты тихий, но очень чуткий. Замечаешь то, что другие пропускают, и дружишь крепко и надолго.',t:['нежный','чуткий','верный']},
- {id:'knight',name:'Благородный рыцарь',v:[0,0,2,1],kind:'h',bg:'#eadcff',o:{style:'short',hair:'#c48a3a',shirt:'#5b7bd8',mood:'normal',mouth:'smile',extra:A.knight},d:'Слово для тебя — закон. Защищаешь слабых, держишь обещания и не отступаешь.',t:['честный','сильный','надёжный']},
- {id:'witch',name:'Загадочная волшебница',v:[-1,0,1,-2],kind:'h',bg:'#eadcff',o:{style:'long',hair:'#1f1640',skin:SK.light,shirt:'#5b3aa8',mood:'side',mouth:'smirk',extra:A.witch()},d:'У тебя свой мир и свои правила. Говоришь мало, но если колдуешь — все ахают.',t:['таинственная','независимая','сильная']},
- {id:'cat',name:'Ворчливый кот',v:[-2,-1,0,-2],kind:'a',bg:'#fff1a8',o:{ears:'cat',c:'#9aa3b5',lid:'#9aa3b5',muzzle:'#e8ecf3',mood:'grumpy',mouth:'flat',whisk:1,nose:5},d:'Ты любишь покой, мягкий диван и чтобы никто не трогал. Но своих — защитишь когтями.',t:['независимый','честный','с характером']},
- {id:'dog',name:'Верный пёс',v:[1,2,1,2],kind:'a',bg:'#ffe9b8',o:{ears:'dog',c:'#f0c27a',c2:'#a8693a',muzzle:'#fff3dc',mood:'happy',mouth:'grin',nose:9},d:'Твоё сердце размером с дом. Радуешься друзьям как в первый раз и всегда приходишь на помощь.',t:['преданный','радостный','добрый']},
- {id:'robot',name:'Маленький робот',v:[-1,-2,-1,1],kind:'a',bg:'#d6f0ff',o:{ears:'robot',c:'#c9d3e0'},d:'Логика, порядок и немножко неуклюжести. Учишься чувствам — и получается очень трогательно.',t:['умный','точный','милый']},
- {id:'fairy',name:'Лесная фея',v:[0,2,-1,0],kind:'h',bg:'#dcf9e8',o:{style:'bun',hair:'#f2c94c',shirt:'#5fe3a1',mood:'happy',mouth:'smile',extra:A.leaf},d:'Ты миришь, лечишь и делаешь мир красивее. Цветы и люди рядом с тобой расцветают.',t:['заботливая','светлая','мягкая']},
- {id:'queen',name:'Ледяная королева',v:[-2,-1,1,-1],kind:'h',bg:'#d6f0ff',o:{style:'long',hair:'#eef6ff',skin:'#ffe6d6',shirt:'#6cc4f0',mood:'normal',mouth:'small',extra:A.icecrown},d:'Холодная голова и горячее сердце, спрятанное глубоко. Решения принимаешь твёрдо и красиво.',t:['сильная','собранная','гордая']},
- {id:'penguin',name:'Неуклюжий пингвин',v:[1,1,-1,2],kind:'a',bg:'#d6f0ff',o:{ears:'penguin',c:'#2a2a3f',mood:'happy'},d:'Падаешь, смеёшься и встаёшь снова. Компания без тебя — не компания.',t:['смешной','дружелюбный','оптимист']},
- {id:'mouse',name:'Мышонок-сыщик',v:[0,-2,1,0],kind:'a',bg:'#fff1a8',o:{ears:'mouse',c:'#b9b2c4',muzzle:'#efeaf4',mood:'side',mouth:'smirk',whisk:1,nose:5,extra:`<circle cx="150" cy="160" r="16" fill="#d6f0ff" stroke="#6b4a2a" stroke-width="5"/><path d="M138 172 L120 190" stroke="#6b4a2a" stroke-width="7" stroke-linecap="round"/>`},d:'Маленький, но самый внимательный. Любую загадку распутаешь по крошкам и следам.',t:['внимательный','умный','смелый']},
- {id:'frog',name:'Лягушонок-путешественник',v:[1,1,1,-2],kind:'a',bg:'#dcf9e8',o:{ears:'frog',c:'#7fd858',mood:'normal',mouth:'grin',nose:3,extra:`<path d="M66 150 Q100 140 134 150" stroke="#ffb84d" stroke-width="0"/><rect x="128" y="138" width="34" height="26" rx="6" fill="#c48a3a" stroke="#2a1240" stroke-width="3"/>`},d:'Рюкзак всегда собран. Любишь новые места, а дома тебя ждут открытки со всего света.',t:['свободный','открытый','лёгкий']},
- {id:'astro',name:'Капитан-космонавт',v:[1,-1,2,1],kind:'h',bg:'#eadcff',o:{style:'short',hair:'#3a2a1a',skin:SK.tan,shirt:'#f2f2f7',mood:'normal',mouth:'smile',extra:A.space},d:'Звёзды для тебя — просто следующий шаг. Ведёшь команду туда, где ещё никто не был.',t:['лидер','смелый','целеустремлённый']},
- {id:'sloth',name:'Ленивец-философ',v:[-2,1,-1,0],kind:'a',bg:'#dcf9e8',o:{ears:'none',c:'#b89a78',mask:'#7a5a3f',muzzle:'#ead7c0',mood:'happy',mouth:'smile',nose:6},d:'Ты никуда не спешишь — и поэтому видишь главное. Рядом с тобой всем становится спокойнее.',t:['спокойный','мудрый','добрый']},
- {id:'jester',name:'Принц-весельчак',v:[2,1,0,2],kind:'h',bg:'#ffe9b8',o:{style:'short',hair:'#f2c94c',shirt:'#ff5f8f',mood:'happy',mouth:'grin',extra:A.jester},d:'Шутка, песня и фокус всегда наготове. Твоя миссия — чтобы все вокруг смеялись.',t:['весёлый','яркий','добрый']},
- {id:'herbal',name:'Ведьмочка-травница',v:[-1,1,0,-1],kind:'h',bg:'#dcf9e8',o:{style:'curly',hair:'#b5452f',shirt:'#3fae6a',mood:'happy',mouth:'small',extra:A.witch('#3a7a4a')},d:'Знаешь, какая травка от грусти, а какая от простуды. Тихая магия — твоя сила.',t:['заботливая','мудрая','тёплая']},
- {id:'mermaid',name:'Морская мечтательница',v:[0,1,1,-1],kind:'h',bg:'#d6f0ff',o:{style:'long',hair:'#ff7fa0',shirt:'#2fc7b5',mood:'side',mouth:'smile',extra:A.shell},d:'Тебя тянет туда, где ты ещё не была. Мечтаешь смело и плывёшь против течения.',t:['мечтательная','смелая','нежная']},
- {id:'raccoon',name:'Енот-проказник',v:[2,-1,1,0],kind:'a',bg:'#fff1a8',o:{ears:'round',c:'#9a97a6',c2:'#5a566a',mask:'#3a3648',muzzle:'#efeaf4',mood:'normal',mouth:'grin',nose:6},d:'Где ты — там шалость и смех. Залезешь куда угодно и обязательно найдёшь что-то интересное.',t:['озорной','ловкий','любопытный']}
+ {id:'princess',name:'Мерида',src:'«Храбрая сердцем»',v:[1,1,2,1],kind:'h',bg:'#dcf9e8',o:{style:'curly',hair:'#d2491f',shirt:'#2f7a4a',mood:'normal',mouth:'grin',extra:A2.merida},d:'Ты не любишь, когда за тебя решают. Свою дорогу выбираешь сам, а если правила жмут — споришь с ними открыто.',t:['независимость','упрямство','смелость']},
+ {id:'fox',name:'Ник Уайлд',src:'«Зверополис»',v:[1,-1,1,-1],kind:'a',bg:'#ffe9b8',o:{ears:'fox',c:'#e07a3a',muzzle:'#f5dcc0',mood:'side',mouth:'smirk',under:body('#7fbf5a','<path d="M94 154 L106 154 L104 186 L100 192 L96 186Z" fill="#5b6bd8" stroke="#2a1240" stroke-width="2"/>')},d:'Снаружи ты шутишь и держишь всё под контролем, а чувствуешь больше, чем показываешь. Из любой передряги выкрутишься словом.',t:['находчивость','ирония','обаяние']},
+ {id:'inventor',name:'Флинт Локвуд',src:'«Облачно, возможны осадки в виде фрикаделек»',v:[0,-2,0,-1],kind:'h',bg:'#fff1a8',o:{style:'short',hair:'#4a2f1a',shirt:'#f4f4f8',mood:'side',mouth:'o',extra:A.goggles},d:'Голова полна идей, и тебе не терпится их проверить. Неудачи не останавливают: просто пробуешь снова, по-другому.',t:['изобретательность','любопытство','упорство']},
+ {id:'bear',name:'Винни-Пух',src:'«Винни-Пух», Союзмультфильм',v:[-1,2,0,1],kind:'a',bg:'#dcf9e8',o:{ears:'round',c:'#d9963a',c2:'#b8782a',muzzle:'#f2cf86',mood:'happy',mouth:'smile',nose:9},d:'Ты живёшь легко и умеешь радоваться простому. С тобой спокойно, а друзья для тебя важнее любых планов.',t:['доброта','лёгкость','верность дружбе']},
+ {id:'dragon',name:'Беззубик',src:'«Как приручить дракона»',v:[2,0,2,0],kind:'a',bg:'#d6f0ff',o:{ears:'dragon',c:'#2e2f3f',mood:'normal',mouth:'smile',mc:'#9a9ab4',nc:'#14141c',nose:4,ec:'#2f9a5a',er:12},d:'С виду ты грозный и быстрый, и доверие у тебя нужно заслужить. Зато потом ты рядом в любую бурю и полетишь хоть на край света.',t:['преданность','энергия','бесстрашие']},
+ {id:'owl',name:'Совунья',src:'«Смешарики»',v:[-2,-2,-1,-1],kind:'a',bg:'#eadcff',o:{ears:'owl',c:'#a47fd0',c2:'#efe2ff',mood:'normal'},d:'Ты всё замечаешь и знаешь, что делать. Помогаешь советом, лечишь, наводишь порядок — и не любишь лишней суеты.',t:['мудрость','заботливость','рассудительность']},
+ {id:'pirate',name:'Луффи',src:'«Ван-Пис»',v:[2,0,2,2],kind:'h',bg:'#d6f0ff',o:{style:'short',hair:'#1a1a1a',skin:SK.warm,shirt:'#d63a3a',mood:'normal',mouth:'grin',extra:A2.straw},d:'Ты идёшь к мечте напролом и тянешь за собой друзей. Решаешь быстро, рискуешь легко, а за своих стоишь до конца.',t:['решительность','оптимизм','верность команде']},
+ {id:'bunny',name:'Пятачок',src:'«Винни-Пух», Союзмультфильм',v:[-1,1,-2,-1],kind:'a',bg:'#ffd6e6',o:{ears:'cat',c:'#ffc2d4',mood:'shy',mouth:'small',nose:3,extra:`<ellipse cx="100" cy="120" rx="15" ry="11" fill="#ff9fbc" stroke="#2a1240" stroke-width="2.5"/><ellipse cx="95" cy="120" rx="2.5" ry="3.5" fill="#2a1240"/><ellipse cx="105" cy="120" rx="2.5" ry="3.5" fill="#2a1240"/>`},d:'Ты осторожен и многого боишься, но всё равно делаешь шаг, когда другу нужна помощь. Это и есть настоящая смелость.',t:['чуткость','скромность','тихая смелость']},
+ {id:'knight',name:'Мулан',src:'«Мулан»',v:[0,0,2,1],kind:'h',bg:'#ffe9b8',o:{style:'bun',hair:'#141018',shirt:'#d63a3a',mood:'normal',mouth:'smile',extra:A2.pin},d:'Ради близких ты готов на то, чего от тебя никто не ждёт. Долг и честь для тебя не пустые слова.',t:['отвага','ответственность','честь']},
+ {id:'witch',name:'Кики',src:'«Ведьмина служба доставки»',v:[-1,0,1,-2],kind:'h',bg:'#eadcff',o:{style:'short',hair:'#2a1a12',shirt:'#2a2240',mood:'side',mouth:'smile',extra:A2.bigbow('#e8384f')},d:'Ты рано стал самостоятельным и ищешь своё место. Бывают дни сомнений, но ты справляешься сам — и снова взлетаешь.',t:['самостоятельность','упорство','честность с собой']},
+ {id:'cat',name:'Кот Матроскин',src:'«Трое из Простоквашино»',v:[-2,-1,0,-2],kind:'a',bg:'#fff1a8',o:{ears:'cat',c:'#b8b2a6',muzzle:'#fbf7ef',mood:'side',mouth:'smirk',whisk:1,nose:5,extra:`<g stroke="#6b6050" stroke-width="4" stroke-linecap="round"><path d="M88 66 L90 78"/><path d="M100 63 L100 78"/><path d="M112 66 L110 78"/></g>`},d:'Ты практичный и хозяйственный. Считаешь, планируешь и не любишь пустых трат. А ещё у тебя острый язык и свой взгляд на всё.',t:['практичность','расчёт','чувство юмора']},
+ {id:'dog',name:'Даг',src:'«Вверх»',v:[1,2,1,2],kind:'a',bg:'#ffe9b8',o:{ears:'dog',c:'#e0b070',c2:'#a8693a',muzzle:'#fff3dc',mood:'happy',mouth:'grin',nose:9,under:body('#e0b070','<rect x="64" y="156" width="72" height="12" rx="6" fill="#e8384f" stroke="#2a1240" stroke-width="2.5"/><rect x="90" y="164" width="20" height="14" rx="3" fill="#c9d3e0" stroke="#2a1240" stroke-width="2"/>')},d:'Ты открыт миру и любишь всех с первой минуты. Радуешься мелочам, легко отвлекаешься и очень преданно дружишь.',t:['открытость','преданность','радость']},
+ {id:'robot',name:'ВАЛЛ-И',src:'«ВАЛЛ-И»',v:[-1,-2,-1,1],kind:'r',bg:'#d6f0ff',o:{raw:'walle'},d:'Ты любишь порядок и делаешь своё дело аккуратно, без громких слов. Собираешь интересные мелочи и всерьёз привязываешься к людям.',t:['усердие','аккуратность','любознательность']},
+ {id:'fairy',name:'Белоснежка',src:'«Белоснежка и семь гномов»',v:[0,2,-1,0],kind:'h',bg:'#ffd6e6',o:{style:'short',hair:'#141018',shirt:'#2f5bd8',mood:'happy',mouth:'smile',extra:A2.band('#e8384f')},d:'Ты добр ко всем, даже к тем, кто этого не заслужил. Умеешь создать уют и помирить людей вокруг.',t:['доброта','мягкость','доверие']},
+ {id:'queen',name:'Эльза',src:'«Холодное сердце»',v:[-2,-1,1,-1],kind:'h',bg:'#d6f0ff',o:{style:'long',hair:'#f3f0e6',skin:'#ffe6d6',shirt:'#6cc4f0',mood:'normal',mouth:'small',extra:A2.braid},d:'Ты держишь чувства под контролем и многое несёшь в себе. Но когда разрешаешь себе быть собой, в тебе просыпается огромная сила.',t:['сдержанность','ответственность','сила']},
+ {id:'penguin',name:'Олаф',src:'«Холодное сердце»',v:[1,1,-1,2],kind:'r',bg:'#d6f0ff',o:{raw:'olaf'},d:'Ты оптимист до мозга костей. Смотришь на жизнь с восторгом, задаёшь смешные вопросы и греешь всех вокруг, хоть сам из снега.',t:['оптимизм','простодушие','теплота']},
+ {id:'mouse',name:'Бэзил',src:'«Великий мышиный сыщик»',v:[0,-2,1,0],kind:'a',bg:'#fff1a8',o:{ears:'mouse',c:'#b08a6a',muzzle:'#efe0cf',mood:'side',mouth:'smirk',whisk:1,nose:5,extra:`<path d="M60 78 Q62 46 100 44 Q138 46 140 78Z" fill="#a0784a" stroke="#2a1240" stroke-width="3"/><path d="M62 76 L44 84 L64 84Z" fill="#a0784a" stroke="#2a1240" stroke-width="2"/><path d="M138 76 L156 84 L136 84Z" fill="#a0784a" stroke="#2a1240" stroke-width="2"/><circle cx="150" cy="160" r="16" fill="#d6f0ff" stroke="#6b4a2a" stroke-width="5"/><path d="M138 172 L120 190" stroke="#6b4a2a" stroke-width="7" stroke-linecap="round"/>`},d:'Ты замечаешь детали, которые другие пропускают, и складываешь их в картину. Загадка для тебя — лучший подарок.',t:['наблюдательность','логика','азарт']},
+ {id:'frog',name:'Лягушка-путешественница',src:'«Лягушка-путешественница»',v:[1,1,1,-2],kind:'a',bg:'#dcf9e8',o:{ears:'frog',c:'#7fd858',mood:'normal',mouth:'small',nose:3,extra:`<path d="M26 116 L174 104" stroke="#8a5a2a" stroke-width="6" stroke-linecap="round"/><path d="M40 112 l-8 -8 M160 106 l8 -9" stroke="#8a5a2a" stroke-width="4" stroke-linecap="round"/>`},d:'Ты любишь новое и легко загораешься идеями. Главное — не похвастаться раньше времени: лягушка знает, чем это кончается.',t:['любознательность','фантазия','жажда приключений']},
+ {id:'astro',name:'Базз Лайтер',src:'«История игрушек»',v:[1,-1,2,1],kind:'h',bg:'#eadcff',o:{style:'short',hair:'#7a4ad8',shirt:'#f2f2f7',mood:'normal',mouth:'smile',extra:A2.buzz},d:'Ты веришь в миссию и ведёшь за собой. Иногда слишком уверен в себе, но именно эта вера помогает команде дойти до цели.',t:['лидерство','уверенность','чувство долга']},
+ {id:'sloth',name:'Тоторо',src:'«Мой сосед Тоторо»',v:[-2,1,-1,0],kind:'r',bg:'#dcf9e8',o:{raw:'totoro'},d:'Ты спокойный и надёжный. Рядом с тобой проходят тревоги, а помогаешь ты тихо, без лишних слов.',t:['спокойствие','надёжность','доброта']},
+ {id:'jester',name:'Крош',src:'«Смешарики»',v:[2,1,0,2],kind:'a',bg:'#ffe9b8',o:{ears:'bunny',c:'#62b8f0',mood:'happy',mouth:'grin',nose:5,nc:'#ff5f8f'},d:'Ты не можешь усидеть на месте. Придумываешь приключения, зажигаешь друзей и первым бежишь проверять новую идею.',t:['энергия','азарт','общительность']},
+ {id:'herbal',name:'Покахонтас',src:'«Покахонтас»',v:[-1,1,0,-1],kind:'h',bg:'#dcf9e8',o:{style:'long',hair:'#141018',skin:SK.tan,shirt:'#c48a5a',mood:'side',mouth:'smile',extra:A2.neck},d:'Ты слушаешь сердце и тонко чувствуешь людей и природу. Ищешь мир там, где другие готовы спорить.',t:['чуткость','мудрость сердца','свобода']},
+ {id:'mermaid',name:'Ариэль',src:'«Русалочка»',v:[0,1,1,-1],kind:'h',bg:'#d6f0ff',o:{style:'long',hair:'#e8384f',shirt:'#ffd9b8',mood:'side',mouth:'smile',extra:A2.shells},d:'Тебя тянет туда, где ты ещё не был. Ради мечты готов рискнуть многим, а любопытство ведёт тебя вперёд.',t:['мечтательность','любопытство','решимость']},
+ {id:'raccoon',name:'Маша',src:'«Маша и Медведь»',v:[2,-1,1,0],kind:'h',bg:'#ffd6e6',o:{style:'short',hair:'#f2c94c',shirt:'#ff5f8f',mood:'normal',mouth:'grin',extra:A2.scarf},d:'Ты энергия в чистом виде. Всё трогаешь, всё пробуешь, задаёшь сто вопросов — и с тобой никогда не бывает скучно.',t:['непоседливость','любопытство','непосредственность']}
 ];
-// ---------- 12 вопросов ----------
+// ---------- 12 вопросов о характере ----------
 const Q=[
- ['Выходной день. Что выбираешь?',[['🏕','Поход и приключения',{e:2,b:1}],['🎉','Праздник с друзьями',{s:2,e:1}],['📚','Плед, книга и чай',{e:-2,s:-1}],['🔧','Смастерить что-то новое',{h:-2}]]],
- ['Друг грустит. Ты…',[['🤗','Обнимаю и слушаю',{h:2,s:1}],['😂','Смешу, пока не улыбнётся',{e:2,s:1}],['🧩','Помогаю решить проблему',{h:-2}],['🍪','Тихо приношу вкусное',{h:1,e:-1}]]],
- ['На пути — тёмная пещера.',[['⚔️','Захожу первым',{b:2}],['🔦','Сначала ищу фонарь',{b:-1,h:-1}],['👫','Зову всех с собой',{s:2}],['🙈','Лучше обойду',{b:-2}]]],
- ['Какую суперсилу возьмёшь?',[['🔥','Огонь и скорость',{e:2,b:1}],['🧠','Знать всё на свете',{h:-2,e:-1}],['💖','Лечить и мирить',{h:2}],['👻','Невидимость',{s:-2}]]],
- ['В команде ты…',[['🚩','Веду за собой',{b:1,s:1,e:1}],['💡','Придумываю идеи',{h:-1,e:1}],['🛡','Берегу всех',{h:2,b:-1}],['🐾','Лучше сам по себе',{s:-2}]]],
- ['Любимое время суток?',[['🌅','Утро',{e:1,b:1}],['☀️','День',{s:1,e:1}],['🌇','Вечер',{h:1,e:-1}],['🌙','Ночь',{s:-1,h:-1}]]],
- ['Тебе дарят карту сокровищ.',[['🏴‍☠️','Сразу в путь!',{b:2,e:1}],['🔍','Проверю, не подделка ли',{h:-2,b:-1}],['🗺','Зову друзей в поход',{s:2}],['🖼','Повешу на стену',{e:-2,h:1}]]],
- ['Что тебя бесит?',[['🐌','Скука и ожидание',{e:2}],['😤','Несправедливость',{h:1,b:1}],['🔊','Шум и толпа',{s:-2,e:-1}],['🤯','Глупые ошибки',{h:-2}]]],
- ['Какого питомца заведёшь?',[['🐉','Дракона',{b:2}],['🐱','Кота',{s:-1,e:-1}],['🐶','Собаку',{s:2,h:1}],['🦉','Сову',{h:-2,e:-1}]]],
- ['Ты попал в волшебный мир. Первым делом…',[['🏰','Иду знакомиться с королём',{s:2,b:1}],['✨','Учусь колдовать',{h:-1,e:1}],['🌲','Гуляю по лесу один',{s:-2,h:1}],['🍰','Ищу, где вкусно кормят',{e:-1,h:1}]]],
- ['Твой девиз?',[['🚀','Вперёд, без страха!',{b:2,e:1}],['🤔','Сначала подумай',{b:-2,h:-1}],['🥳','Вместе веселее',{s:2}],['🌷','Доброта спасёт мир',{h:2}]]],
- ['Какой цвет ближе?',[['🔴','Красный',{e:2,b:1}],['🔵','Синий',{h:-1,e:-1}],['🟢','Зелёный',{h:1,s:-1}],['🟡','Жёлтый',{s:2,e:1}]]]
+ ['План рушится в последний момент. Ты…',[['⚡','Сразу придумываю новый',{e:2,b:1}],['🧘','Выдыхаю и спасаю, что можно',{e:-2}],['📞','Звоню друзьям за советом',{s:2}],['📋','Разбираю, где ошибка',{h:-2}]]],
+ ['Друг делится бедой. Ты первым делом…',[['🤗','Слушаю и сочувствую',{h:2,s:1}],['🧩','Ищу решение',{h:-2}],['😂','Пробую развеселить',{e:2,s:1}],['🍵','Просто побуду рядом',{h:1,e:-1}]]],
+ ['Новое рискованное дело. Ты…',[['🚀','Берусь, разберусь по ходу',{b:2,e:1}],['🔍','Сначала всё изучу',{b:-1,h:-1}],['👥','Соберу команду',{s:2}],['🙅','Скорее откажусь',{b:-2}]]],
+ ['Где ты набираешься сил?',[['🎉','Среди людей',{s:2,e:1}],['🌲','В тишине, наедине с собой',{s:-2,e:-1}],['🏃','В движении',{e:2,b:1}],['📖','За любимым делом',{h:-1,e:-1}]]],
+ ['В споре ты…',[['🗣','Стою на своём до конца',{b:2}],['🤝','Ищу, как договориться',{h:1,s:1}],['📊','Привожу факты',{h:-2}],['🤐','Промолчу, лишь бы не ссориться',{b:-2,s:-1}]]],
+ ['Как ты принимаешь важные решения?',[['❤️','Слушаю сердце',{h:2}],['🧠','Взвешиваю за и против',{h:-2,e:-1}],['⚡','Быстро, по чутью',{e:2,b:1}],['👫','Советуюсь с близкими',{s:2,h:1}]]],
+ ['Что тебя задевает сильнее всего?',[['😤','Несправедливость',{h:1,b:1}],['🐌','Скука и рутина',{e:2}],['🔊','Шум, суета, толпа',{s:-2,e:-1}],['🤯','Глупые ошибки',{h:-2}]]],
+ ['Ты в новой компании.',[['🎤','Знакомлюсь со всеми',{s:2,e:1}],['👀','Сначала присматриваюсь',{s:-1,b:-1}],['😄','Шучу, чтобы растопить лёд',{e:2,s:1}],['🫂','Держусь того, кого знаю',{s:-1,h:1}]]],
+ ['Что для тебя успех?',[['🏆','Добиться цели, несмотря ни на что',{b:2,e:1}],['💡','Понять, как всё устроено',{h:-2}],['💞','Чтобы близким было хорошо',{h:2}],['🕊','Жить спокойно и по-своему',{e:-2,s:-1}]]],
+ ['Ты ошибся при всех. Ты…',[['😂','Смеюсь вместе со всеми',{s:2,e:1}],['🔧','Быстро исправляю',{h:-1,b:1}],['😳','Долго переживаю',{b:-2,h:1}],['🤷','Делаю вид, что так задумано',{b:1,s:-1}]]],
+ ['Какая роль тебе ближе?',[['🚩','Лидер',{b:1,s:1,e:1}],['💡','Генератор идей',{h:-1,e:1}],['🛡','Тот, кто бережёт всех',{h:2,e:-1}],['🐾','Одиночка',{s:-2}]]],
+ ['Твой девиз?',[['🚀','Вперёд, без страха!',{b:2,e:1}],['🤔','Сначала подумай',{b:-2,h:-1}],['🥳','Вместе веселее',{s:2}],['🌷','Доброта спасёт мир',{h:2}]]]
 ];
 const K=['e','h','b','s'];let SC=1.6;
 function match(ans){
@@ -256,29 +349,29 @@ function match(ans){
 // ---------- Экран ----------
 const $=s=>document.querySelector(s);let i=0,ans=Array(Q.length).fill(null),cur=null;
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo({top:0,behavior:'instant'})}
-$('#parade').innerHTML=['princess','fox','dragon','owl','dog','robot'].map(id=>`<div class="mini">${art(C.find(c=>c.id===id),1)}</div>`).join('');
+$('#parade').innerHTML=['bear','princess','dragon','sloth','pirate','queen'].map(id=>`<div class="mini">${art(C.find(c=>c.id===id),1)}</div>`).join('');if(window.FX)FX.parade();
 function render(){
   const q=Q[i];$('#qn').textContent=(i+1)+' из '+Q.length;$('#bar').style.width=((i)/Q.length*100+100/Q.length/2)+'%';$('#prev').disabled=i===0;
   $('#q').textContent=q[0];
   $('#ans').innerHTML=q[1].map((a,k)=>`<button class="ans${ans[i]===k?' pick':''}" data-k="${k}"><span class="em">${a[0]}</span><span>${a[1]}</span></button>`).join('');
-  const s=$('#s-quiz');s.style.animation='none';s.offsetHeight;s.style.animation='';
+  const s=$('#s-quiz');s.style.animation='none';s.offsetHeight;s.style.animation='';if(window.FX)FX.quiz();
 }
 $('#ans').onclick=e=>{const b=e.target.closest('.ans');if(!b)return;ans[i]=+b.dataset.k;b.classList.add('pick');setTimeout(()=>{if(i<Q.length-1){i++;render()}else finish()},260)};
 $('#prev').onclick=()=>{if(i>0){i--;render()}};
 $('#go').onclick=()=>{i=0;ans=Array(Q.length).fill(null);show('s-quiz');render()};
 $('#again').onclick=()=>{history.replaceState(null,'',location.pathname);$('#go').click()};
-function finish(){const c=match(ans);history.replaceState(null,'',location.pathname+'#r='+c.id);show('s-wait');setTimeout(()=>{result(c,false);confetti()},matchMedia('(prefers-reduced-motion: reduce)').matches?200:1400)}
+function finish(){const c=match(ans);history.replaceState(null,'',location.pathname+'#r='+c.id);show('s-wait');const go=()=>{result(c,false);confetti()};if(window.FX)FX.reel(c,go);else setTimeout(go,matchMedia('(prefers-reduced-motion: reduce)').matches?200:1400)}
 function result(c,shared){
-  cur=c;$('#kick').textContent=shared?'Твой друг —':'Ты —';$('#rname').textContent=c.name;$('#rart').innerHTML=art(c);$('#rdesc').textContent=c.d;
+  cur=c;$('#kick').textContent=shared?'Твой друг —':'Ты —';$('#rname').textContent=c.name;$('#rsrc').textContent=c.src;$('#rart').innerHTML=art(c);$('#rdesc').textContent=c.d;
   $('#rchips').innerHTML=c.t.map(x=>`<span class="chip">${x}</span>`).join('');
   $('#again').innerHTML=shared?'✨ Пройти самому':'🔄 Ещё раз';
   $('#all').innerHTML=C.map(x=>`<div class="cell${x.id===c.id?' me':''}">${art(x,1)}${x.name}</div>`).join('');
-  show('s-res');
+  show('s-res');if(window.FX)FX.reveal();
 }
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),2200)}
 $('#share').onclick=async()=>{
   const url=location.origin+location.pathname+'#r='+cur.id,text='Я в мульт-тесте Астролесья — «'+cur.name+'»! А ты кто?';
-  try{if(navigator.share){await navigator.share({title:'Какой ты персонаж из мультика?',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{if(navigator.share){await navigator.share({title:'Какой ты герой из мультика?',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(text+' '+url);toast('Ссылка скопирована')}catch(e){prompt('Скопируй ссылку:',url)}
 };
 $('#save').onclick=()=>{
@@ -289,7 +382,7 @@ $('#save').onclick=()=>{
     x.drawImage(img,190,250,700,700);x.fillStyle='#2a1240';x.textAlign='center';
     x.font='800 48px Nunito, sans-serif';x.fillText('Я в мульт-тесте —',W/2,150);
     x.font='900 '+(cur.name.length>18?66:82)+'px Nunito, sans-serif';x.fillText(cur.name,W/2,1060);
-    x.font='800 40px Nunito, sans-serif';x.fillText(cur.t.join(' · '),W/2,1140);
+    x.font='800 '+(cur.t.join(' · ').length>36?32:40)+'px Nunito, sans-serif';x.fillText(cur.t.join(' · '),W/2,1140);
     x.fillStyle='#5b4a73';x.font='800 34px Nunito, sans-serif';x.fillText('А ты кто? · Астролесье',W/2,1240);
     const a=document.createElement('a');a.download='mult-test-'+cur.id+'.png';a.href=cv.toDataURL('image/png');a.click();toast('Картинка сохранена');
   };
