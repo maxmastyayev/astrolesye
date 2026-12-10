@@ -605,7 +605,10 @@ openSharedResult();updateResume();window.addEventListener('hashchange',()=>{if(/
  }
  window.addEventListener('pointerdown',event=>{if(event.target.closest('button,a,input,textarea,select,[role="button"]'))return;const i=nearestStar(event.clientX,event.clientY);if(i<0)return;if(previous>=0&&previous!==i)links.push([previous,i]);previous=i;window.dispatchEvent(new Event('constellation-star'));if(reduce)paintSky(performance.now(),true);});
  change.addEventListener('click',()=>{resizeSky();change.textContent='Небо обновлено ✦';setTimeout(()=>{if(change.isConnected)change.textContent='Сменить звёздное небо ✦';},1800);});
- window.addEventListener('resize',resizeSky,{passive:true});
+ function onResize(){const box=canvas.getBoundingClientRect();
+  if(Math.abs(box.width-width)>1||Math.abs(box.height-height)>150){resizeSky();return;}
+  height=box.height;canvas.height=Math.round(height*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);project(performance.now());paintSky(performance.now(),true);}
+ window.addEventListener('resize',onResize,{passive:true});
  resizeSky();
  if(!reduce)frame=requestAnimationFrame(paintSky);
 })();
