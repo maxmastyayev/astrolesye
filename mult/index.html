@@ -55,7 +55,7 @@ h1 .rb{background:linear-gradient(90deg,var(--pink),var(--orange) 30%,var(--gree
 .res h2{font-weight:900;font-size:clamp(42px,7vw,72px);line-height:1.05;margin:6px 0 4px}
 #rname{overflow-wrap:break-word;hyphens:manual}#rname.long{font-size:clamp(32px,6vw,60px)}
 .src{font-size:clamp(18px,2.2vw,22px);color:var(--ink2);margin-bottom:6px}
-.hero{width:min(340px,78vw);height:min(340px,78vw);margin:6px auto 4px;animation:bob 3.4s ease-in-out infinite;filter:drop-shadow(0 18px 20px #2a124030)}
+.hero{width:min(320px,74vw);height:calc(min(320px,74vw)*1.55);margin:6px auto 4px;animation:bob 3.4s ease-in-out infinite;filter:drop-shadow(0 18px 20px #2a124030)}
 .desc{font-size:clamp(21px,2.6vw,25px);line-height:1.45;max-width:640px;margin:8px auto 18px}
 .chips{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:28px}
 .chip{font-size:19px;font-weight:800;padding:10px 18px;border-radius:999px;background:#fff;border:2px solid var(--ink)}
@@ -220,14 +220,14 @@ function mouth(x,y,t,col){
   o:`<ellipse cx="${x}" cy="${y+3}" rx="6" ry="7" fill="#7a1d3a" stroke="${col}" stroke-width="3"/>`}[t];
 }
 const blush=(x1,x2,y,c)=>`<ellipse cx="${x1}" cy="${y}" rx="9" ry="5" fill="${c||'#ff8fb0'}" opacity=".55"/><ellipse cx="${x2}" cy="${y}" rx="9" ry="5" fill="${c||'#ff8fb0'}" opacity=".55"/>`;
-function human(o){
+function human(o,body){
   const sk=o.skin||SK.light,h=o.hair||'#6b3b1f';
   let back='',front='',extra=o.extra||'';
   if(o.style==='long')back=`<path d="M52 100 Q48 160 62 178 L138 178 Q152 160 148 100 Q100 40 52 100Z" fill="${h}"/>`;
   if(o.style==='bun')back=`<circle cx="100" cy="46" r="20" fill="${h}"/>`;
   if(o.style==='curly')back=`<g fill="${h}"><circle cx="62" cy="86" r="18"/><circle cx="138" cy="86" r="18"/><circle cx="58" cy="114" r="15"/><circle cx="142" cy="114" r="15"/></g>`;
   const fringe={long:`<path d="M58 96 Q66 56 100 56 Q134 56 142 96 Q120 78 100 84 Q80 78 58 96Z" fill="${h}"/>`,short:`<path d="M58 98 Q60 54 100 54 Q140 54 142 98 Q132 74 112 78 Q96 66 80 80 Q66 78 58 98Z" fill="${h}"/>`,bun:`<path d="M60 96 Q66 60 100 60 Q134 60 140 96 Q118 80 100 82 Q82 80 60 96Z" fill="${h}"/>`,curly:`<g fill="${h}"><circle cx="72" cy="70" r="16"/><circle cx="92" cy="60" r="17"/><circle cx="114" cy="62" r="16"/><circle cx="132" cy="74" r="15"/></g>`}[o.style||'short'];
-  return `${back}<rect x="88" y="140" width="24" height="18" fill="${sk}"/><path d="M58 186 Q62 150 100 150 Q138 150 142 186Z" fill="${o.shirt||'#4fc3ff'}"/><circle cx="100" cy="104" r="42" fill="${sk}"/><circle cx="58" cy="108" r="8" fill="${sk}"/><circle cx="142" cy="108" r="8" fill="${sk}"/>${fringe}${eyes(84,116,108,9,o.mood)}${blush(74,126,124)}${mouth(100,128,o.mouth||'smile')}${extra}`;
+  return `${back}${body?body(sk):''}<rect x="88" y="140" width="24" height="18" fill="${sk}"/>${body?'':`<path d="M58 186 Q62 150 100 150 Q138 150 142 186Z" fill="${o.shirt||'#4fc3ff'}"/>`}<circle cx="100" cy="104" r="42" fill="${sk}"/><circle cx="58" cy="108" r="8" fill="${sk}"/><circle cx="142" cy="108" r="8" fill="${sk}"/>${fringe}${eyes(84,116,108,9,o.mood)}${blush(74,126,124)}${mouth(100,128,o.mouth||'smile')}${extra}`;
 }
 const A={
 crown:c=>`<path d="M72 64 L78 38 L90 54 L100 32 L110 54 L122 38 L128 64Z" fill="${c||'#ffd23f'}" stroke="#c48a00" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="50" r="4" fill="#ff5f8f"/>`,
@@ -272,12 +272,13 @@ function animal(o){
   else if(o.ears!=='robot'){face+=`<ellipse cx="100" cy="${o.ears==='frog'?104:122}" rx="${o.nose||6}" ry="${(o.nose||6)*.75}" fill="${o.nc||'#2a1240'}"/>`+mouth(100,o.ears==='frog'?110:130,o.mouth||'smile',o.mc)+(o.ears==='frog'?blush(64,136,104):blush(70,130,124));}
   if(o.whisk)face+=`<g stroke="#2a1240" stroke-width="2.5" stroke-linecap="round"><path d="M60 124 L38 118"/><path d="M60 130 L38 132"/><path d="M140 124 L162 118"/><path d="M140 130 L162 132"/></g>`;
   if(o.ears==='dragon')face+=`<path d="M60 150 Q100 170 140 150" stroke="#ff8a3d" stroke-width="0" fill="none"/>`;
-  return `<g style="--lid:${L}">${o.under||''}${ears}${head}${face}${o.extra||''}</g>`;
+  return `<g style="--lid:${L}">${o.under||''}${ears}${o.noHead?'':head}${face}${o.extra||''}</g>`;
 }
 const bgs=['#ffd6e6','#ffe9b8','#d6f0ff','#dcf9e8','#eadcff','#fff1a8'];
 function art(ch,small){
-  const inner=ch.kind==='h'?human(ch.o):ch.kind==='r'?RAW[ch.o.raw]():animal(ch.o);
-  return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${ch.name}"><circle class="bgc" cx="100" cy="100" r="96" fill="${ch.bg}"/>${small?'':'<g class="sp" fill="#fff" opacity=".9"><path d="M30 40 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/><path d="M168 34 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/><circle cx="172" cy="150" r="4"/></g>'}<g class="fig" style="--lid:${ch.o.lid||ch.o.c||SK.light}">${inner}</g></svg>`;
+  const inner=!small?full(ch):ch.kind==='h'?human(ch.o):ch.kind==='r'?RAW[ch.o.raw]():animal(ch.o);
+  const bg=small?`<circle class="bgc" cx="100" cy="100" r="96" fill="${ch.bg}"/>`:`<ellipse class="bgc" cx="100" cy="156" rx="99" ry="153" fill="${ch.bg}"/><ellipse cx="100" cy="298" rx="62" ry="8" fill="#2a1240" opacity=".14"/>`;
+  return `<svg viewBox="0 0 200 ${small?200:310}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${ch.name}">${bg}${small?'':'<g class="sp" fill="#fff" opacity=".9"><path d="M30 40 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/><path d="M168 34 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/><circle cx="172" cy="150" r="4"/></g>'}<g class="fig" style="--lid:${ch.o.lid||ch.o.c||SK.light}">${inner}</g></svg>`;
 }
 const A2={
 straw:`<path d="M66 70 Q66 32 100 32 Q134 32 134 70Z" fill="#f2d27a" stroke="#b08a2a" stroke-width="3"/><path d="M67 58 Q100 50 133 58 L134 68 Q100 60 66 68Z" fill="#e8384f"/><ellipse cx="100" cy="72" rx="66" ry="13" fill="#f2d27a" stroke="#b08a2a" stroke-width="3"/><path d="M76 122 l12 0 M79 118 l0 8 M85 118 l0 8" stroke="#a8323a" stroke-width="2.5" stroke-linecap="round"/>`,
@@ -297,6 +298,64 @@ walle:()=>`<rect x="42" y="170" width="116" height="18" rx="9" fill="#5a566a" st
 olaf:()=>`<path d="M68 150 L34 124 M44 132 L36 120 M132 150 L166 126 M156 134 L164 120" stroke="#6b4a2a" stroke-width="4" stroke-linecap="round" fill="none"/><ellipse cx="100" cy="166" rx="40" ry="30" fill="#fff" stroke="#2a1240" stroke-width="3"/><ellipse cx="100" cy="132" rx="26" ry="18" fill="#fff" stroke="#2a1240" stroke-width="3"/><circle cx="100" cy="128" r="3.5" fill="#2a1240"/><circle cx="100" cy="140" r="3.5" fill="#2a1240"/><path d="M100 52 L94 26 M100 52 L104 22 M100 52 L114 32" stroke="#6b4a2a" stroke-width="4" stroke-linecap="round"/><ellipse cx="100" cy="88" rx="42" ry="40" fill="#fff" stroke="#2a1240" stroke-width="3"/><path d="M74 70 Q82 64 90 68 M110 68 Q118 64 126 70" stroke="#2a1240" stroke-width="3.5" fill="none" stroke-linecap="round"/>${eyes(84,116,84,8,'normal')}<path d="M100 96 L136 102 L100 106Z" fill="#ff8a3d" stroke="#c0601a" stroke-width="2" stroke-linejoin="round"/>${mouth(100,112,'grin')}<rect x="95" y="110" width="10" height="8" rx="1" fill="#fff" stroke="#2a1240" stroke-width="1.5"/>`,
 totoro:()=>`<path d="M72 64 L64 18 L90 52Z" fill="#8f8f9c" stroke="#2a1240" stroke-width="3" stroke-linejoin="round"/><path d="M128 64 L136 18 L110 52Z" fill="#8f8f9c" stroke="#2a1240" stroke-width="3" stroke-linejoin="round"/><path d="M100 46 Q162 48 164 126 Q164 188 100 192 Q36 188 36 126 Q38 48 100 46Z" fill="#8f8f9c" stroke="#2a1240" stroke-width="3"/><ellipse cx="100" cy="146" rx="46" ry="40" fill="#f2ead8"/><path d="M80 130 l6 -6 6 6 M108 130 l6 -6 6 6 M94 146 l6 -6 6 6" stroke="#8f8f9c" stroke-width="3" fill="none" stroke-linecap="round"/><g class="ey"><circle cx="76" cy="88" r="12" fill="#fff" stroke="#2a1240" stroke-width="2.5"/><circle cx="124" cy="88" r="12" fill="#fff" stroke="#2a1240" stroke-width="2.5"/><circle cx="76" cy="88" r="5" fill="#2a1240"/><circle cx="124" cy="88" r="5" fill="#2a1240"/></g><ellipse cx="100" cy="90" rx="7" ry="4" fill="#2a1240"/><path d="M62 104 Q100 124 138 104" stroke="#2a1240" stroke-width="4" fill="none" stroke-linecap="round"/><g stroke="#2a1240" stroke-width="2.5" stroke-linecap="round"><path d="M56 98 L30 92"/><path d="M56 106 L30 108"/><path d="M144 98 L170 92"/><path d="M144 106 L170 108"/></g>`
 };
+// ---------- Полный рост (только на результате и на сохранённой картинке) ----------
+const O='stroke="#2a1240" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const shp=(d,f)=>`<path d="${d}" fill="${f}" ${O}/>`;
+const ln=(d,c,w)=>`<path d="${d}" stroke="${c||'#2a1240'}" stroke-width="${w||3}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const limb=(d,c,w)=>ln(d,'#2a1240',w+5)+ln(d,c,w);
+const oval=(x,y,rx,ry,f,r)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" ${O}${r?` transform="rotate(${r} ${x} ${y})"`:''}/>`;
+const hand=(x,y,c)=>oval(x,y,9,9,c);
+const shoes=(c,y)=>oval(80,y||292,17,9,c)+oval(120,y||292,17,9,c);
+const arms=(c,sk,l,r)=>{l=l||[48,216];r=r||[152,216];return limb(`M68 166 Q52 182 ${l[0]} ${l[1]}`,c,15)+limb(`M132 166 Q148 182 ${r[0]} ${r[1]}`,c,15)+hand(l[0],l[1],sk)+hand(r[0],r[1],sk)};
+const legs=(c,shoe,y,w)=>limb(`M86 ${y||222} L82 286`,c,w||18)+limb(`M114 ${y||222} L118 286`,c,w||18)+shoes(shoe);
+const torso=(c,b)=>shp(`M62 186 Q62 150 100 150 Q138 150 138 186 L134 ${b||232} L66 ${b||232}Z`,c);
+const gown=(c,hem,w)=>shp(`M66 186 Q66 150 100 150 Q134 150 134 186 L126 212 L${100+w} ${hem} Q100 ${hem+12} ${100-w} ${hem} L74 212Z`,c);
+const belt=(c,y)=>ln(`M70 ${y} Q100 ${y+6} 130 ${y}`,c,8);
+const HB={
+ princess:sk=>shoes('#6b4a2a')+gown('#2f7a4a',286,52)+belt('#c9a24a',212)+arms('#2f7a4a',sk,[44,218],[158,206])+ln('M164 150 Q192 206 164 262','#8a5a2a',6)+ln('M164 150 L164 262','#7d6a4a',1.5),
+ inventor:sk=>legs('#3a5a9a','#e8384f',236)+torso('#f4f4f8',250)+ln('M100 168 L100 250','#9aa0b8',3)+shp('M84 152 L100 180 L86 184Z','#e4e6f0')+shp('M116 152 L100 180 L114 184Z','#e4e6f0')+arms('#f4f4f8',sk,[46,218],[160,194])+oval(164,180,17,15,'#a8532a')+ln('M154 176 Q164 170 174 178','#e8b23a',4),
+ pirate:sk=>legs(sk,'#c89a4a',240,14)+shp('M66 218 L134 218 L140 258 L108 258 L100 238 L92 258 L60 258Z','#2f6fd8')+ln('M62 257 L92 257 M108 257 L138 257','#fff',7)+torso('#d63a3a',222)+shp('M88 156 L100 214 L112 156Z',sk)+ln('M92 180 L108 196 M108 180 L92 196','#b86a5a',3)+belt('#ffd23f',218)+ln('M112 222 L120 246','#ffd23f',7)+arms('#d63a3a',sk,[40,206],[160,206]),
+ knight:sk=>legs('#2a2240','#141018',240)+torso('#d63a3a',250)+shp('M66 238 L134 238 L142 262 Q100 272 58 262Z','#d63a3a')+belt('#ffd23f',210)+ln('M82 154 L106 208','#ffd23f',5)+arms('#d63a3a',sk,[40,200],[150,218])+ln('M40 202 L18 112','#c9d3e0',7)+ln('M30 208 L50 196','#c48a00',7),
+ witch:sk=>legs(sk,'#e8384f',252,11)+gown('#2a2240',262,46)+arms('#2a2240',sk,[62,166],[150,214])+shp('M146 296 Q138 262 154 252 L152 238 L162 248 Q172 246 174 250 L182 240 L180 256 Q188 266 178 280 Q190 290 176 296Z','#17151f')+oval(161,262,3.5,4.5,'#ffe45c')+oval(174,262,3.5,4.5,'#ffe45c'),
+ queen:sk=>shp('M70 160 Q20 240 24 292 Q60 300 74 220Z','#cdeeff')+shp('M130 160 Q180 240 176 292 Q140 300 126 220Z','#cdeeff')+gown('#6cc4f0',294,50)+ln('M100 214 L88 290 M100 214 L112 290','#d6f4ff',4)+arms('#a8def8',sk,[44,214],[160,190])+ln('M164 156 L164 180 M152 168 L176 168 M155 159 L173 177 M173 159 L155 177','#3aa0e0',3),
+ fairy:sk=>shoes('#e8384f')+shp('M72 158 Q36 230 42 280 L74 270Z','#e8384f')+shp('M128 158 Q164 230 158 280 L126 270Z','#e8384f')+torso('#2f5bd8',214)+shp('M70 212 L130 212 L152 286 Q100 300 48 286Z','#ffd23f')+belt('#2f5bd8',212)+arms(sk,sk,[48,224],[158,164]),
+ astro:sk=>shp('M66 168 L8 140 L6 176 L26 172 L30 192 L66 196Z','#f2f2f7')+shp('M134 168 L192 140 L194 176 L174 172 L170 192 L134 196Z','#f2f2f7')+ln('M12 148 L58 172 M188 148 L142 172','#5fd38a',6)+legs('#f2f2f7','#5fd38a',232,22)+torso('#f2f2f7',236)+shp('M70 176 L130 176 L126 204 Q100 214 74 204Z','#5fd38a')+oval(88,190,5,5,'#e8384f')+oval(104,190,5,5,'#4fc3ff')+oval(118,190,5,5,'#ffd23f')+shp('M66 218 L134 218 L130 238 L70 238Z','#7a4ad8')+arms('#f2f2f7','#7a4ad8',[46,220],[154,220]),
+ herbal:sk=>legs(sk,'#8a5a2a',250,14)+gown('#c48a5a',258,42)+ln('M62 258 l0 14 M74 261 l0 14 M87 263 l0 14 M100 264 l0 14 M113 263 l0 14 M126 261 l0 14 M138 258 l0 14','#a86a3a',4)+belt('#7a4a2a',212)+arms(sk,sk,[44,212],[156,196])+oval(30,190,9,5,'#5fe3a1',-30)+oval(172,168,9,5,'#e8a23a',35)+oval(178,214,8,4,'#5fe3a1',-20)+oval(22,240,8,4,'#e8a23a',20),
+ mermaid:sk=>torso(sk,212)+shp('M68 208 Q60 250 96 270 Q104 276 100 284 Q74 272 54 296 Q86 308 112 292 Q140 308 168 292 Q146 270 122 278 Q112 268 120 256 Q136 238 132 208Z','#2fb58a')+ln('M80 224 q7 8 14 0 q7 8 14 0 q7 8 14 0 M84 242 q7 8 14 0 q7 8 14 0','#bff0dc',3)+belt('#1f8a6a',208)+arms(sk,sk,[42,222],[158,196]),
+ raccoon:sk=>shp('M70 262 L68 296 L96 296 L94 262Z','#8a5a2a')+shp('M106 262 L104 296 L132 296 L130 262Z','#8a5a2a')+arms('#fff',sk,[44,206],[156,206])+gown('#ff5f8f',266,48)+ln('M54 254 Q100 266 146 254','#fff',6)
+};
+const paw=(c,x,y)=>oval(x,y,16,10,c);
+const aleg=(c,y,w)=>limb(`M84 ${y} L80 284`,c,w||20)+limb(`M116 ${y} L120 284`,c,w||20)+paw(c,76,290)+paw(c,124,290);
+const aarm=(c,l,r,w)=>{l=l||[46,218];r=r||[154,218];return limb(`M68 168 Q50 186 ${l[0]} ${l[1]}`,c,w||16)+limb(`M132 168 Q150 186 ${r[0]} ${r[1]}`,c,w||16)};
+const AB={
+ fox:shp('M126 232 Q192 244 190 188 Q188 150 168 142 Q176 190 154 208 Q142 218 124 214Z','#e07a3a')+shp('M168 142 Q186 152 190 176 L172 172Z','#f5dcc0')+limb('M84 232 L80 284','#8a6a4a',20)+limb('M116 232 L120 284','#8a6a4a',20)+paw('#e07a3a',76,290)+paw('#e07a3a',124,290)+aarm('#7fbf5a')+hand(46,218,'#e07a3a')+hand(154,218,'#e07a3a')+torso('#7fbf5a',240)+shp('M94 154 L106 154 L108 206 L100 218 L92 206Z','#5b6bd8')+ln('M70 190 l10 8 M122 214 l10 -8 M74 222 l8 4','#3f8a4a',4),
+ bear:aleg('#d9963a',240,28)+aarm('#d9963a',[48,214],[140,220],22)+oval(100,206,50,56,'#d9963a')+oval(100,216,32,36,'#e8b052')+shp('M124 198 L164 198 Q176 222 162 246 L126 246 Q112 222 124 198Z','#c8643a')+oval(144,198,22,7,'#ffd23f')+`<text x="144" y="228" text-anchor="middle" font-size="14" font-weight="900" font-family="Nunito,sans-serif" fill="#fff">МЁД</text>`+hand(116,224,'#d9963a'),
+ dragon:shp('M64 186 Q22 132 4 148 Q16 170 8 196 Q28 186 34 214 Q50 196 70 214Z','#3d3e52')+shp('M136 186 Q178 132 196 148 Q184 170 192 196 Q172 186 166 214 Q150 196 130 214Z','#3d3e52')+limb('M120 250 Q172 282 178 234','#2e2f3f',18)+shp('M178 236 Q154 218 160 196 Q176 206 178 222Z','#d63a3a')+shp('M178 236 Q198 216 194 194 Q180 206 178 222Z','#2e2f3f')+aleg('#2e2f3f',240,24)+oval(100,204,40,56,'#2e2f3f')+oval(100,212,22,36,'#45465c')+aarm('#2e2f3f',[56,224],[144,224])+ln('M68 292 l0 7 M76 294 l0 7 M84 292 l0 7 M116 292 l0 7 M124 294 l0 7 M132 292 l0 7','#fff',3),
+ bunny:`<path d="M164 214 Q190 150 168 66" stroke="#2a1240" stroke-width="2" fill="none"/>`+oval(168,40,22,26,'#e8384f')+shp('M162 66 l6 -4 6 4z','#e8384f')+`<ellipse cx="160" cy="30" rx="5" ry="8" fill="#fff" opacity=".6"/>`+shp('M64 80 Q40 70 34 50 Q62 44 88 66Z','#ffc2d4')+shp('M136 80 Q160 70 166 50 Q138 44 112 66Z','#ffc2d4')+shp('M64 70 Q48 64 44 54 Q64 52 80 64Z','#ff9fbc')+shp('M136 70 Q152 64 156 54 Q136 52 120 64Z','#ff9fbc')+ln('M128 224 q18 -4 12 10 q-8 8 -4 -6','#e0809c',3)+aleg('#ffc2d4',232,16)+aarm('#ffc2d4',[52,214],[162,214],13)+oval(100,196,36,50,'#ffc2d4')+ln('M92 214 q8 5 16 0','#e0809c',3),
+ cat:limb('M122 236 Q178 250 172 180','#b8b2a6',15)+ln('M160 235 l12 8 M166 216 l15 3 M165 197 l15 -3','#6b6050',5)+aleg('#b8b2a6',232)+oval(100,200,40,56,'#b8b2a6')+oval(100,208,24,40,'#fbf7ef')+aarm('#b8b2a6',[46,208],[154,210])+hand(46,208,'#fbf7ef')+shp('M26 214 L62 214 L66 262 Q44 270 22 262Z','#c9d3e0')+oval(44,214,18,6,'#9aa6ba')+ln('M30 212 Q44 188 58 212','#7d8aa0',4),
+ dog:limb('M124 232 Q170 226 174 190','#a8693a',14)+aleg('#e0b070',232,22)+oval(100,200,42,56,'#e0b070')+oval(100,214,24,36,'#fff3dc')+aarm('#e0b070',[56,230],[144,230])+hand(56,230,'#fff3dc')+hand(144,230,'#fff3dc')+shp('M64 156 L136 156 L136 168 L64 168Z','#e8384f')+shp('M90 164 L110 164 L110 178 L90 178Z','#c9d3e0')+oval(100,171,3,3,'#5fe3a1'),
+ mouse:limb('M120 244 Q174 280 184 218','#b08a6a',7)+aleg('#6b4a2a',236,18)+torso('#a0784a',250)+shp('M60 168 Q100 150 140 168 L148 204 Q100 190 52 204Z','#8a643c')+ln('M100 196 L100 250','#6b4a2a',3)+ln('M70 218 L130 218 M70 236 L130 236 M82 206 L82 248 M118 206 L118 248','#c8a070',1.5)+aarm('#a0784a',[122,188],[154,218])+hand(122,188,'#b08a6a')+hand(154,218,'#b08a6a'),
+ frog:limb('M80 232 Q30 240 52 286','#7fd858',22)+limb('M120 232 Q170 240 148 286','#7fd858',22)+shp('M52 282 L22 300 L40 296 L44 304 L56 296 L70 302Z','#7fd858')+shp('M148 282 L178 300 L160 296 L156 304 L144 296 L130 302Z','#7fd858')+oval(100,198,38,52,'#7fd858')+oval(100,208,24,36,'#e4f9a8')+aarm('#7fd858',[34,150],[166,140],13)+hand(34,128,'#7fd858')+hand(166,118,'#7fd858')
+};
+// Смешарики — шарики: голова и туловище одно целое
+const BALL={
+ jester:c=>limb('M78 206 L74 238','#62b8f0',18)+limb('M122 206 L126 238','#62b8f0',18)+paw('#62b8f0',70,244)+paw('#62b8f0',130,244)+limb('M32 138 Q10 150 10 174','#62b8f0',15)+limb('M168 138 Q192 126 190 100','#62b8f0',15),
+ owl:c=>limb('M80 208 L78 236','#ffb84d',10)+limb('M120 208 L122 236','#ffb84d',10)+paw('#ffb84d',72,242)+paw('#ffb84d',128,242)+shp('M34 120 Q-2 140 12 192 Q34 184 44 160Z','#8f6ac0')+shp('M166 120 Q202 140 188 192 Q166 184 156 160Z','#8f6ac0')
+};
+const ballBody=(id,c)=>BALL[id](c)+oval(100,140,76,74,c);
+// ВАЛЛ-И, Олаф и Тоторо: готовая фигура крупнее и с недостающими частями
+const grow=(k,y,g)=>`<g transform="translate(${100-100*k} ${y}) scale(${k})">${g}</g>`;
+const RF={
+ robot:()=>limb('M56 214 L22 236 L30 258','#9a9aa8',9)+limb('M144 214 L178 236 L170 258','#9a9aa8',9)+ln('M22 258 l8 -4 8 10 M178 258 l-8 -4 -8 10','#2a1240',5)+shp('M40 238 L68 238 L80 296 L24 296Z','#5a566a')+shp('M132 238 L160 238 L176 296 L120 296Z','#5a566a')+ln('M30 280 L74 280 M36 262 L70 262 M126 280 L170 280 M130 262 L164 262','#9a9aa8',4)+grow(1.15,34,RAW.walle()),
+ penguin:()=>oval(76,288,22,12,'#fff')+oval(124,288,22,12,'#fff')+grow(1.2,48,RAW.olaf()),
+ sloth:()=>oval(70,284,24,13,'#8f8f9c')+oval(130,284,24,13,'#8f8f9c')+grow(1.2,50,RAW.totoro())+ln('M60 290 l0 7 M70 292 l0 7 M80 290 l0 7 M120 290 l0 7 M130 292 l0 7 M140 290 l0 7','#2a1240',3)
+};
+function full(ch){
+  if(ch.kind==='h')return human(ch.o,HB[ch.id]);
+  if(ch.kind==='r')return RF[ch.id]();
+  if(BALL[ch.id])return `<g transform="translate(0 44)">${animal({...ch.o,under:ballBody(ch.id,ch.o.c),noHead:1})}</g>`;
+  return animal({...ch.o,under:AB[ch.id]});
+}
 // ---------- 24 героя (e — энергия, h — сердце/разум, b — смелость, s — общительность) ----------
 const C=[
  {id:'princess',name:'Мерида',src:'«Храбрая сердцем»',v:[1,1,2,1],kind:'h',bg:'#dcf9e8',o:{style:'curly',hair:'#d2491f',shirt:'#2f7a4a',mood:'normal',mouth:'grin',extra:A2.merida},d:'Вы не любите, когда за вас решают. Свою дорогу выбираете сами, а если правила жмут — спорите с ними открыто.',t:['независимость','упрямство','смелость']},
@@ -380,7 +439,7 @@ $('#save').onclick=()=>{
   const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#ffd6e6');g.addColorStop(.5,'#fff1a8');g.addColorStop(1,'#d6f0ff');x.fillStyle=g;x.fillRect(0,0,W,H);
   const r=x.createLinearGradient(0,0,W,0);['#ff5f8f','#ffb84d','#ffe45c','#5fe3a1','#4fc3ff','#a879ff'].forEach((c,k)=>r.addColorStop(k/5,c));x.fillStyle=r;x.fillRect(0,0,W,28);x.fillRect(0,H-28,W,28);
   const img=new Image();img.onload=()=>{
-    x.drawImage(img,190,250,700,700);x.fillStyle='#2a1240';x.textAlign='center';
+    x.drawImage(img,282,190,516,800);x.fillStyle='#2a1240';x.textAlign='center';
     x.font='800 48px Nunito, sans-serif';x.fillText('Я в мульт-тесте —',W/2,150);
     x.font='900 '+(cur.name.length>18?66:82)+'px Nunito, sans-serif';x.fillText(cur.name,W/2,1060);
     x.font='800 '+(cur.t.join(' · ').length>36?32:40)+'px Nunito, sans-serif';x.fillText(cur.t.join(' · '),W/2,1140);
