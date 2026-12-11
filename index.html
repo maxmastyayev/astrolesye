@@ -774,7 +774,7 @@ const code=lettersOf(tally()).join(''),t=types.find(x=>x.code===code);
 const text=(sharedView?'Архетип':'Мой архетип')+' в Астролесье: '+ruType(t)+' — '+t.title+'. Персонаж: '+first[t.i]+' '+surname[t.i]+'.';
 if(location.protocol==='file:'){await copyText(text);toastMessage('Результат скопирован.');return}
 const encoded=encodeAnswers(answers);
-const url=location.href.split('#')[0]+'#result='+encoded;
+const url=new URL('h/'+code.toLowerCase()+'.html',location.href.split('#')[0]).href+'#result='+encoded;
 if(navigator.share){try{await navigator.share({title:sharedView?'Результат — Астролесье':'Мой результат — Астролесье',text,url})}catch(e){if(e.name!=='AbortError')toastMessage('Не удалось открыть меню отправки.')}}else{await copyText(url);toastMessage(sharedView?'Ссылка на карту скопирована.':'Ссылка на вашу карту скопирована.')}
 });
 function openSharedResult(){
@@ -782,7 +782,8 @@ const match=location.hash.match(/^#result=([A-Za-z0-9_-]+)$/);if(!match)return;
 try{let raw=match[1].replace(/-/g,'+').replace(/_/g,'/');raw+='='.repeat((4-raw.length%4)%4);const data=JSON.parse(atob(raw));if(Array.isArray(data)&&data.length===questions.length&&data.every(v=>Number.isInteger(v)&&v>=-2&&v<=2)){answers=data;let own=null;try{own=localStorage.getItem(OWN_KEY)}catch(e){}sharedView=match[1]!==own;$('#landing').classList.add('hidepage');result();}}catch(e){}
 }
 function openCompare(){const m=location.hash.match(/^#compare=([A-Za-z0-9_-]+)$/);if(!m)return;const fa=decodeAnswers(m[1]);clearHash();if(!fa)return;try{localStorage.setItem(FRIEND_KEY,m[1])}catch(e){}let own=null;try{own=localStorage.getItem(OWN_KEY)}catch(e){}if(own===m[1])return;const ownA=own&&decodeAnswers(own);const old=$('#friendInvite');if(old)old.remove();const bar=document.createElement('div');bar.id='friendInvite';bar.setAttribute('role','dialog');bar.setAttribute('aria-label','Сравнение с другом');bar.innerHTML='<p>Друг прислал свою карту. '+(ownA?'Ваш результат уже есть: откройте сравнение.':'Пройдите тест, и в конце увидите, где ваши герои совпали.')+'</p><div class="fi-btns"><button class="primary" id="fiGo">'+(ownA?'Открыть сравнение':'Пройти тест')+' <span>↗</span></button><button class="quiet" id="fiClose" aria-label="Закрыть">×</button></div>';document.body.append(bar);$('#fiClose').onclick=()=>bar.remove();$('#fiGo').onclick=()=>{bar.remove();if(ownA){answers=ownA;sharedView=false;demoResult=false;$('#landing').classList.add('hidepage');$('#quiz').classList.remove('active');result()}else begin()}}
-openCompare();openSharedResult();updateResume();window.addEventListener('hashchange',()=>{if(/^#compare=/.test(location.hash)){openCompare();return}if(/^#result=/.test(location.hash)){$('#quiz').classList.remove('active');openSharedResult();window.scrollTo(0,0)}});
+function openHeroHash(){const m=location.hash.match(/^#hero=([A-Z]{5})$/);if(!m)return;const k=types.findIndex(x=>x.code===m[1]);clearHash();if(k>=0)renderCharacter(k)}
+openCompare();openSharedResult();openHeroHash();updateResume();window.addEventListener('hashchange',()=>{if(/^#hero=/.test(location.hash)){openHeroHash();return}if(/^#compare=/.test(location.hash)){openCompare();return}if(/^#result=/.test(location.hash)){$('#quiz').classList.remove('active');openSharedResult();window.scrollTo(0,0)}});
 (() => {
  const canvas=document.querySelector('#starSky'),ctx=canvas.getContext('2d'),change=document.querySelector('#changeSky');
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
