@@ -373,6 +373,8 @@ body.revealing{overflow:hidden}
 .comparebox .cmp-fit{margin-bottom:14px}
 /* 12.12 п.22: созвездие в карточке атласа только над портретом, на название не заходит */
 .card .portraitbox>.hero-sky{inset:0;height:auto}
+/* 12.12 п.22: в заставке небо выходит за сцену на 14% её высоты; надпись ниже этого края */
+.reveal-kicker{margin-top:calc(min(88vw,520px)*250/350*.14 + 18px)}
 </style>
 </head><body><canvas id="starSky" aria-hidden="true"></canvas><button class="quiet sound-toggle" id="soundToggle" type="button" aria-pressed="true">Звук: вкл</button><div class="shell">
 <a class="mult-banner" href="mult/" id="multBanner"><span class="mult-banner-text"><span class="mb-long">🎈 Какой вы герой из мультика? <b>Пройдите тест →</b></span><span class="mb-short">🎈 Какой вы герой из мультика? <b>Тест →</b></span></span></a><header class="nav"><a class="brand" id="homeLogo" href="#top" aria-label="На главную страницу Астролесья"><span class="sigil">✧</span> АСТРОЛЕСЬЕ</a><nav class="navlinks"><a href="#types">32 архетипа</a><a href="#map">Пять граней</a><button class="navcta" id="navstart">Начать ↗</button></nav></header>
