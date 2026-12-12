@@ -722,7 +722,7 @@ async function drawStory(t){
  let seed=t.i*9301+49297;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
  for(let k=0;k<170;k++){x.globalAlpha=.25+rnd()*.6;x.fillStyle='#fff';x.beginPath();x.arc(rnd()*W,rnd()*H,rnd()*2.2+.4,0,7);x.fill()}x.globalAlpha=1;
  x.textAlign='center';x.fillStyle='#e4c987';x.font='600 40px '+sans;x.letterSpacing='12px';x.fillText('✦ АСТРОЛЕСЬЕ ✦',W/2,150);x.letterSpacing='0px';
- x.fillStyle='#cfc8db';x.font='44px '+sans;x.fillText('Какой я герой из мультика?',W/2,232);
+ x.fillStyle='#cfc8db';x.font='44px '+sans;x.fillText('Карта моего характера',W/2,232);
  const sky=window.heroSky?window.heroSky(t).replace(/^<div[^>]*>|<\/div>$/g,'').replace('<svg ','<svg width="980" height="890" '):'';
  const css='<style>.sky-ln{stroke:#f0c46f;stroke-width:1.3;stroke-linecap:round;opacity:.75}.sky-halo{fill:#f0c46f;opacity:.3}.sky-core{fill:#fff}</style>';
  try{if(sky){const im=await svgImg(sky.replace(/(<svg[^>]*>)/,'$1'+css));x.drawImage(im,50,300,980,890)}}catch(e){}
