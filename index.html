@@ -141,6 +141,9 @@ body.profile-open{overflow:hidden}
 @keyframes constellationConnect{0%,12%{stroke-dashoffset:700;opacity:.04}48%,82%{stroke-dashoffset:0;opacity:.36}100%{stroke-dashoffset:-700;opacity:.05}}
 @keyframes starPulse{0%,100%{opacity:.36;transform:scale(.8)}50%{opacity:.95;transform:scale(1.4)}}
 @media(prefers-reduced-motion:reduce){.constellation-lines path,.constellation-stars circle{animation:none!important;stroke-dashoffset:0;opacity:.24}}
+
+/* 12.12 п.14: на телефоне герой сразу под заголовком результата */
+@media(max-width:620px){.resulttop{display:flex;flex-direction:column;align-items:stretch;gap:0}.resulttop>div:first-child{display:contents}.resulttop .resultlabel{order:1}.resulttop .resulttitle{order:2}.resulttop .resultcode{order:3}.resulttop .herochar{order:4;margin:16px auto 0}.resulttop .resultcopy{order:5}.resulttop .result-precision{order:6}}
 </style>
 <style>
 #starSky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.68}
