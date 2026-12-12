@@ -468,8 +468,8 @@ const C=[
  {id:'raccoon',name:'Маша',src:'«Маша и Медведь»',v:[2,-1,0.5,-0.5],kind:'h',bg:'#ffd6e6',o:{style:'short',hair:'#f2c94c',shirt:'#ff5f8f',mood:'normal',mouth:'grin',face:`<path d="M73 97 Q84 90 95 96 M105 91 Q116 83 127 91" stroke="#a8781c" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#c9743a"><circle cx="70" cy="121" r="1.8"/><circle cx="76" cy="124" r="1.8"/><circle cx="124" cy="124" r="1.8"/><circle cx="130" cy="121" r="1.8"/></g>`,extra:A2.scarf},d:'Вы энергия в чистом виде. Всё трогаете, всё пробуете, задаёте сто вопросов — и с вами никогда не бывает скучно.',t:['непоседливость','любопытство','непосредственность']}
 ];
 // у каждого своё выражение лица: глаза, рот, брови
-const EXP={fox:{brow:'one'},dragon:{mood:'happy',mouth:'tongue'},owl:{brow:'firm'},pirate:{mood:'happy'},bunny:{mouth:'o',brow:'soft'},knight:{mouth:'flat'},
- witch:{mood:'wink'},cat:{mouth:'flat',brow:'one'},dog:{mouth:'tongue'},frog:{mouth:'o',brow:'up'},astro:{mouth:'smirk',brow:'one'},jester:{mood:'wink',brow:'up'},mermaid:{mood:'normal',mouth:'o',brow:'up'}};
+const EXP={fox:{brow:'one'},dragon:{mood:'happy',mouth:'tongue'},owl:{brow:'firm'},pirate:{mood:'happy'},bunny:{mouth:'o',brow:'soft'},knight:{mouth:'small'},
+ witch:{mood:'wink'},cat:{brow:'one'},dog:{mouth:'tongue'},frog:{mouth:'o',brow:'up'},astro:{mouth:'smirk',brow:'one'},jester:{mood:'wink',brow:'up'},mermaid:{mood:'normal',mouth:'o',brow:'up'}};
 C.forEach(c=>Object.assign(c.o,EXP[c.id]));
 // ---------- 12 вопросов о характере ----------
 const Q=[
